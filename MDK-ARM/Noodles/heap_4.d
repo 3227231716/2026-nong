@@ -1,0 +1,13 @@
+noodles\heap_4.o: ../Middlewares/Third_Party/FreeRTOS/Source/portable/MemMang/heap_4.c
+noodles\heap_4.o: C:\Keil_v5\ARM\ARMCC\Bin\..\include\stdlib.h
+noodles\heap_4.o: ../Middlewares/Third_Party/FreeRTOS/Source/include/FreeRTOS.h
+noodles\heap_4.o: C:\Keil_v5\ARM\ARMCC\Bin\..\include\stddef.h
+noodles\heap_4.o: C:\Keil_v5\ARM\ARMCC\Bin\..\include\stdint.h
+noodles\heap_4.o: ../Core/Inc/FreeRTOSConfig.h
+noodles\heap_4.o: ../Middlewares/Third_Party/FreeRTOS/Source/include/projdefs.h
+noodles\heap_4.o: ../Middlewares/Third_Party/FreeRTOS/Source/include/portable.h
+noodles\heap_4.o: ../Middlewares/Third_Party/FreeRTOS/Source/include/deprecated_definitions.h
+noodles\heap_4.o: ../Middlewares/Third_Party/FreeRTOS/Source/portable/RVDS/ARM_CM4F/portmacro.h
+noodles\heap_4.o: ../Middlewares/Third_Party/FreeRTOS/Source/include/mpu_wrappers.h
+noodles\heap_4.o: ../Middlewares/Third_Party/FreeRTOS/Source/include/task.h
+noodles\heap_4.o: ../Middlewares/Third_Party/FreeRTOS/Source/include/list.h

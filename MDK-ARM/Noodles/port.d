@@ -1,0 +1,12 @@
+noodles\port.o: ../Middlewares/Third_Party/FreeRTOS/Source/portable/RVDS/ARM_CM4F/port.c
+noodles\port.o: ../Middlewares/Third_Party/FreeRTOS/Source/include/FreeRTOS.h
+noodles\port.o: C:\Keil_v5\ARM\ARMCC\Bin\..\include\stddef.h
+noodles\port.o: C:\Keil_v5\ARM\ARMCC\Bin\..\include\stdint.h
+noodles\port.o: ../Core/Inc/FreeRTOSConfig.h
+noodles\port.o: ../Middlewares/Third_Party/FreeRTOS/Source/include/projdefs.h
+noodles\port.o: ../Middlewares/Third_Party/FreeRTOS/Source/include/portable.h
+noodles\port.o: ../Middlewares/Third_Party/FreeRTOS/Source/include/deprecated_definitions.h
+noodles\port.o: ../Middlewares/Third_Party/FreeRTOS/Source/portable/RVDS/ARM_CM4F/portmacro.h
+noodles\port.o: ../Middlewares/Third_Party/FreeRTOS/Source/include/mpu_wrappers.h
+noodles\port.o: ../Middlewares/Third_Party/FreeRTOS/Source/include/task.h
+noodles\port.o: ../Middlewares/Third_Party/FreeRTOS/Source/include/list.h
