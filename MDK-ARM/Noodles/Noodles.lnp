@@ -35,6 +35,7 @@
 "noodles\dm_motor.o"
 "noodles\chassis.o"
 "noodles\hwt101ct.o"
+"noodles\hcsr04.o"
 "noodles\croutine.o"
 "noodles\event_groups.o"
 "noodles\list.o"

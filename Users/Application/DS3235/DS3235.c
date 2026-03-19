@@ -105,10 +105,10 @@
 
 #define MAX_ANGLE 90  // 最大角度范围，改为-90°到90°
 
-#define DS1_ZERO_OFFSET -61  // 加
-#define DS2_ZERO_OFFSET 40 // 减
-#define DS3_ZERO_OFFSET 65 // 减
-#define DS4_ZERO_OFFSET -60  // 加
+#define DS1_ZERO_OFFSET -63  // 加 61
+#define DS2_ZERO_OFFSET 40 // 减 40 
+#define DS3_ZERO_OFFSET 65 // 减 65 
+#define DS4_ZERO_OFFSET -63  // 加 60
 
 DS3235_Typedef DS3235[4];
 int max_flag = 0;

@@ -19,7 +19,7 @@ float ac_yaw ;
 
 void HWT_GetValue(void)
 {
-	      last_IMU_flag = now_IMU_flag;        // 
+	    last_IMU_flag = now_IMU_flag;        // 
         now_IMU_flag = value_IMU;            // 
         if(last_IMU_flag == 0x55 && now_IMU_flag == 0x52)        // 
         {

@@ -42,3 +42,4 @@ noodles\chassis.o: ../Users/Application/DS3235/DS3235.h
 noodles\chassis.o: C:\Keil_v5\ARM\ARMCC\Bin\..\include\math.h
 noodles\chassis.o: ../Middlewares/Third_Party/FreeRTOS/Source/CMSIS_RTOS_V2/cmsis_os2.h
 noodles\chassis.o: ../Users/Application/HWT101CT/HWT101CT.h
+noodles\chassis.o: ../Users/Application/HCSR04/hcsr04.h

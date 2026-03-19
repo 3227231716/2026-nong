@@ -50,3 +50,4 @@ noodles\freertos.o: ../Users/BSP/dm_motor.h
 noodles\freertos.o: ../Users/BSP/bsp_can.h
 noodles\freertos.o: ../Core/Inc/can.h
 noodles\freertos.o: C:\Keil_v5\ARM\ARMCC\Bin\..\include\string.h
+noodles\freertos.o: ../Users/Application/HCSR04/HCSR04.h

@@ -17,9 +17,4 @@ void DS3235_SetAngle(uint8_t id, uint16_t angle);
 void DS2325_Init(void);
 void DS3235_Angle_Init(void);
 
-#define DS1_ZERO_OFFSET 30  //加
-#define DS2_ZERO_OFFSET 130 //减
-#define DS3_ZERO_OFFSET 160	//减
-#define DS4_ZERO_OFFSET 32	//加
-
 #endif

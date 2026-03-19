@@ -341,7 +341,7 @@
               <MiscControls></MiscControls>
               <Define>USE_HAL_DRIVER,STM32F427xx</Define>
               <Undefine></Undefine>
-              <IncludePath>../Core/Inc;../Drivers/STM32F4xx_HAL_Driver/Inc;../Drivers/STM32F4xx_HAL_Driver/Inc/Legacy;../Drivers/CMSIS/Device/ST/STM32F4xx/Include;../Drivers/CMSIS/Include;../Users/Application/DS3235;../Users/BSP;../Users/Application/DM_Motor;../Users/Application/TOF050;../Middlewares/Third_Party/FreeRTOS/Source/include;../Middlewares/Third_Party/FreeRTOS/Source/CMSIS_RTOS_V2;../Middlewares/Third_Party/FreeRTOS/Source/portable/RVDS/ARM_CM4F;../Users/Application/Chassis;../Users/Application/HWT101CT</IncludePath>
+              <IncludePath>../Core/Inc;../Drivers/STM32F4xx_HAL_Driver/Inc;../Drivers/STM32F4xx_HAL_Driver/Inc/Legacy;../Drivers/CMSIS/Device/ST/STM32F4xx/Include;../Drivers/CMSIS/Include;../Users/Application/DS3235;../Users/BSP;../Users/Application/DM_Motor;../Users/Application/TOF050;../Middlewares/Third_Party/FreeRTOS/Source/include;../Middlewares/Third_Party/FreeRTOS/Source/CMSIS_RTOS_V2;../Middlewares/Third_Party/FreeRTOS/Source/portable/RVDS/ARM_CM4F;../Users/Application/Chassis;../Users/Application/HWT101CT;../Users/Application/HCSR04</IncludePath>
             </VariousControls>
           </Cads>
           <Aads>
@@ -1027,6 +1027,16 @@
               <FileName>HWT101CT.h</FileName>
               <FileType>5</FileType>
               <FilePath>..\Users\Application\HWT101CT\HWT101CT.h</FilePath>
+            </File>
+            <File>
+              <FileName>hcsr04.c</FileName>
+              <FileType>1</FileType>
+              <FilePath>..\Users\Application\HCSR04\hcsr04.c</FilePath>
+            </File>
+            <File>
+              <FileName>hcsr04.h</FileName>
+              <FileType>5</FileType>
+              <FilePath>..\Users\Application\HCSR04\hcsr04.h</FilePath>
             </File>
           </Files>
         </Group>

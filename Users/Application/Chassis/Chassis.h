@@ -27,11 +27,18 @@ typedef struct {
 typedef enum {
     CHASSIS_MODE_STOP,
     CHASSIS_MODE_FORWARD_START,
-		CHASSIS_MODE_FORWARD,
+	CHASSIS_MODE_FORWARD,
     CHASSIS_MODE_LEFT,
     CHASSIS_MODE_RIGHT,
     CHASSIS_MODE_BACKWARD,
 } ChassisMode_e;
+
+typedef enum {
+    FORWARD,
+    BACK,
+    RIGHT,
+    LEFT,
+} Chassis_motor_Mode_e;
 
 void Chassis_Init(void);
 uint8_t Chassis_Control(void);

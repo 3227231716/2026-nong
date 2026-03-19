@@ -103,6 +103,8 @@ int main(void)
   MX_TIM3_Init();
   MX_UART8_Init();
   MX_UART7_Init();
+  MX_TIM4_Init();
+  MX_TIM5_Init();
   /* USER CODE BEGIN 2 */
 	BSP_CAN_Init();
 	HAL_UART_Receive_IT(&huart7,(uint8_t *)&value_IMU,1);
