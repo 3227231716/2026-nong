@@ -1,45 +1,40 @@
-noodles\chassis.o: ..\Users\Application\Chassis\Chassis.c
-noodles\chassis.o: ..\Users\Application\Chassis\Chassis.h
-noodles\chassis.o: ../Core/Inc/main.h
-noodles\chassis.o: ../Drivers/STM32F4xx_HAL_Driver/Inc/stm32f4xx_hal.h
-noodles\chassis.o: ../Core/Inc/stm32f4xx_hal_conf.h
-noodles\chassis.o: ../Drivers/STM32F4xx_HAL_Driver/Inc/stm32f4xx_hal_rcc.h
-noodles\chassis.o: ../Drivers/STM32F4xx_HAL_Driver/Inc/stm32f4xx_hal_def.h
-noodles\chassis.o: ../Drivers/CMSIS/Device/ST/STM32F4xx/Include/stm32f4xx.h
-noodles\chassis.o: ../Drivers/CMSIS/Device/ST/STM32F4xx/Include/stm32f427xx.h
-noodles\chassis.o: ../Drivers/CMSIS/Include/core_cm4.h
-noodles\chassis.o: C:\Keil_v5\ARM\ARMCC\Bin\..\include\stdint.h
-noodles\chassis.o: ../Drivers/CMSIS/Include/cmsis_version.h
-noodles\chassis.o: ../Drivers/CMSIS/Include/cmsis_compiler.h
-noodles\chassis.o: ../Drivers/CMSIS/Include/cmsis_armcc.h
-noodles\chassis.o: ../Drivers/CMSIS/Include/mpu_armv7.h
-noodles\chassis.o: ../Drivers/CMSIS/Device/ST/STM32F4xx/Include/system_stm32f4xx.h
-noodles\chassis.o: ../Drivers/STM32F4xx_HAL_Driver/Inc/stm32f4xx_hal.h
-noodles\chassis.o: ../Drivers/STM32F4xx_HAL_Driver/Inc/Legacy/stm32_hal_legacy.h
-noodles\chassis.o: C:\Keil_v5\ARM\ARMCC\Bin\..\include\stddef.h
-noodles\chassis.o: ../Drivers/STM32F4xx_HAL_Driver/Inc/stm32f4xx_hal_rcc_ex.h
-noodles\chassis.o: ../Drivers/STM32F4xx_HAL_Driver/Inc/stm32f4xx_hal_gpio.h
-noodles\chassis.o: ../Drivers/STM32F4xx_HAL_Driver/Inc/stm32f4xx_hal_gpio_ex.h
-noodles\chassis.o: ../Drivers/STM32F4xx_HAL_Driver/Inc/stm32f4xx_hal_exti.h
-noodles\chassis.o: ../Drivers/STM32F4xx_HAL_Driver/Inc/stm32f4xx_hal_dma.h
-noodles\chassis.o: ../Drivers/STM32F4xx_HAL_Driver/Inc/stm32f4xx_hal_dma_ex.h
-noodles\chassis.o: ../Drivers/STM32F4xx_HAL_Driver/Inc/stm32f4xx_hal_cortex.h
-noodles\chassis.o: ../Drivers/STM32F4xx_HAL_Driver/Inc/stm32f4xx_hal_can.h
-noodles\chassis.o: ../Drivers/STM32F4xx_HAL_Driver/Inc/stm32f4xx_hal_flash.h
-noodles\chassis.o: ../Drivers/STM32F4xx_HAL_Driver/Inc/stm32f4xx_hal_flash_ex.h
-noodles\chassis.o: ../Drivers/STM32F4xx_HAL_Driver/Inc/stm32f4xx_hal_flash_ramfunc.h
-noodles\chassis.o: ../Drivers/STM32F4xx_HAL_Driver/Inc/stm32f4xx_hal_pwr.h
-noodles\chassis.o: ../Drivers/STM32F4xx_HAL_Driver/Inc/stm32f4xx_hal_pwr_ex.h
-noodles\chassis.o: ../Drivers/STM32F4xx_HAL_Driver/Inc/stm32f4xx_hal_tim.h
-noodles\chassis.o: ../Drivers/STM32F4xx_HAL_Driver/Inc/stm32f4xx_hal_tim_ex.h
-noodles\chassis.o: ../Drivers/STM32F4xx_HAL_Driver/Inc/stm32f4xx_hal_uart.h
-noodles\chassis.o: ../Users/BSP/dm_motor.h
-noodles\chassis.o: ../Users/BSP/bsp_can.h
-noodles\chassis.o: ../Core/Inc/can.h
-noodles\chassis.o: C:\Keil_v5\ARM\ARMCC\Bin\..\include\string.h
-noodles\chassis.o: ../Users/Application/TOF050/TOF050.h
-noodles\chassis.o: ../Users/Application/DS3235/DS3235.h
-noodles\chassis.o: C:\Keil_v5\ARM\ARMCC\Bin\..\include\math.h
-noodles\chassis.o: ../Middlewares/Third_Party/FreeRTOS/Source/CMSIS_RTOS_V2/cmsis_os2.h
-noodles\chassis.o: ../Users/Application/HWT101CT/HWT101CT.h
-noodles\chassis.o: ../Users/Application/HCSR04/hcsr04.h
+noodles/chassis.o: ..\Users\Application\Chassis\Chassis.c \
+  ..\Users\Application\Chassis\Chassis.h ..\Core\Inc\main.h \
+  ..\Drivers\STM32F4xx_HAL_Driver\Inc\stm32f4xx_hal.h \
+  ..\Core\Inc\stm32f4xx_hal_conf.h \
+  ..\Drivers\STM32F4xx_HAL_Driver\Inc\stm32f4xx_hal_rcc.h \
+  ..\Drivers\STM32F4xx_HAL_Driver\Inc\stm32f4xx_hal_def.h \
+  ..\Drivers\CMSIS\Device\ST\STM32F4xx\Include\stm32f4xx.h \
+  ..\Drivers\CMSIS\Device\ST\STM32F4xx\Include\stm32f427xx.h \
+  ..\Drivers\CMSIS\Include\core_cm4.h \
+  C:\Keil_v5\ARM\ARMCLANG\include\stdint.h \
+  C:\Users\28038\Desktop\Noodles\Drivers\CMSIS\Include\cmsis_version.h \
+  C:\Users\28038\Desktop\Noodles\Drivers\CMSIS\Include\cmsis_compiler.h \
+  C:\Users\28038\Desktop\Noodles\Drivers\CMSIS\Include\cmsis_armclang.h \
+  C:\Users\28038\Desktop\Noodles\Drivers\CMSIS\Include\mpu_armv7.h \
+  ..\Drivers\CMSIS\Device\ST\STM32F4xx\Include\system_stm32f4xx.h \
+  ..\Drivers\STM32F4xx_HAL_Driver\Inc\Legacy\stm32_hal_legacy.h \
+  C:\Keil_v5\ARM\ARMCLANG\include\stddef.h \
+  ..\Drivers\STM32F4xx_HAL_Driver\Inc\stm32f4xx_hal_rcc_ex.h \
+  ..\Drivers\STM32F4xx_HAL_Driver\Inc\stm32f4xx_hal_gpio.h \
+  ..\Drivers\STM32F4xx_HAL_Driver\Inc\stm32f4xx_hal_gpio_ex.h \
+  ..\Drivers\STM32F4xx_HAL_Driver\Inc\stm32f4xx_hal_exti.h \
+  ..\Drivers\STM32F4xx_HAL_Driver\Inc\stm32f4xx_hal_dma.h \
+  ..\Drivers\STM32F4xx_HAL_Driver\Inc\stm32f4xx_hal_dma_ex.h \
+  ..\Drivers\STM32F4xx_HAL_Driver\Inc\stm32f4xx_hal_cortex.h \
+  ..\Drivers\STM32F4xx_HAL_Driver\Inc\stm32f4xx_hal_can.h \
+  ..\Drivers\STM32F4xx_HAL_Driver\Inc\stm32f4xx_hal_flash.h \
+  ..\Drivers\STM32F4xx_HAL_Driver\Inc\stm32f4xx_hal_flash_ex.h \
+  ..\Drivers\STM32F4xx_HAL_Driver\Inc\stm32f4xx_hal_flash_ramfunc.h \
+  ..\Drivers\STM32F4xx_HAL_Driver\Inc\stm32f4xx_hal_pwr.h \
+  ..\Drivers\STM32F4xx_HAL_Driver\Inc\stm32f4xx_hal_pwr_ex.h \
+  ..\Drivers\STM32F4xx_HAL_Driver\Inc\stm32f4xx_hal_tim.h \
+  ..\Drivers\STM32F4xx_HAL_Driver\Inc\stm32f4xx_hal_tim_ex.h \
+  ..\Drivers\STM32F4xx_HAL_Driver\Inc\stm32f4xx_hal_uart.h \
+  ..\Users\BSP\dm_motor.h ..\Users\BSP\bsp_can.h ..\Core\Inc\can.h \
+  C:\Keil_v5\ARM\ARMCLANG\include\string.h \
+  ..\Users\Application\DS3235\DS3235.h \
+  C:\Keil_v5\ARM\ARMCLANG\include\math.h \
+  ..\Middlewares\Third_Party\FreeRTOS\Source\CMSIS_RTOS_V2\cmsis_os2.h \
+  ..\Users\Application\HWT101CT\HWT101CT.h \
+  ..\Users\Application\HCSR04\hcsr04.h

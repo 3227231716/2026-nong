@@ -2,24 +2,12 @@
 #include "math.h"
 #include "cmsis_os2.h"
 #include "DS3235.h"
-#include "TOF050.h"
 #include "bsp_can.h"  
 #include "math.h"
 #include "HWT101CT.h"
 #include "hcsr04.h"
 
-#define SERVO_INIT        0
-#define SERVO_LEFT        1   // 1 4
-#define SERVO_RIGHT       2   // 2 3
-#define SERVO_YAW_LEFT    3   // 1
-#define SERVO_YAW_RIGHT   4   // 2
-
-
-uint8_t servo_state = SERVO_INIT;
-uint8_t new_state;
-
 float speed = 4.0f;
-
 
 uint8_t mode_enum = 0;
 
@@ -30,18 +18,21 @@ uint8_t mode_enum = 0;
 
 extern CAN_TxFrame_TypeDef CAN1_TxFrame;  // 声明全局CAN发送帧
 
-uint8_t position_flag = 0;
-uint8_t counter = 0,long_counter = 0;
-int16_t test1 = 0,test2 = 0;
+uint8_t ridge_count = 0;
+uint8_t stable_cnt[4] = {0};
 
-uint8_t start_flag = 0;
+uint32_t mode_start_time = 0;
+uint8_t mode = 0;
+uint8_t direction_cnt = 0;
 
-void Chassis_Motor_Control(uint8_t mode,float speed)
+RidgeState chassis_ridge_state = OUT_RIDGE;
+
+void Chassis_Motor_Control(Chassis_Mode mode,float speed)
 {
-    float speed_set = speed;
+    float speed_set = 7.5;
     switch (mode)
     {
-         case FORWARD:
+         case MODE_FORWARD:
             DM_Motor_CAN_TxMessage(&CAN1_TxFrame,&DM_2325_Motor_1,Velocity_Mode,-0,-speed_set,0,0,0);
             osDelay(2);
             DM_Motor_CAN_TxMessage(&CAN1_TxFrame,&DM_2325_Motor_2,Velocity_Mode,0,speed_set,0,0,0);
@@ -51,7 +42,7 @@ void Chassis_Motor_Control(uint8_t mode,float speed)
             DM_Motor_CAN_TxMessage(&CAN1_TxFrame,&DM_2325_Motor_4,Velocity_Mode,0,speed_set,0,0,0);
             osDelay(2);
              break;
-        case RIGHT:
+        case MODE_TURN_RIGHT:
             DM_Motor_CAN_TxMessage(&CAN1_TxFrame,&DM_2325_Motor_1,Velocity_Mode,-0,-speed_set,0,0,0);
             osDelay(2);
             DM_Motor_CAN_TxMessage(&CAN1_TxFrame,&DM_2325_Motor_2,Velocity_Mode,-0,-speed_set,0,0,0);
@@ -61,7 +52,7 @@ void Chassis_Motor_Control(uint8_t mode,float speed)
             DM_Motor_CAN_TxMessage(&CAN1_TxFrame,&DM_2325_Motor_4,Velocity_Mode,0,speed_set,0,0,0);
 			osDelay(2);
             break;
-        case LEFT:
+        case MODE_TURN_LEFT:
             DM_Motor_CAN_TxMessage(&CAN1_TxFrame,&DM_2325_Motor_1,Velocity_Mode,-0,speed_set,0,0,0);
             osDelay(2);
             DM_Motor_CAN_TxMessage(&CAN1_TxFrame,&DM_2325_Motor_2,Velocity_Mode,-0,speed_set,0,0,0);
@@ -71,7 +62,7 @@ void Chassis_Motor_Control(uint8_t mode,float speed)
             DM_Motor_CAN_TxMessage(&CAN1_TxFrame,&DM_2325_Motor_4,Velocity_Mode,0,-speed_set,0,0,0);
 			osDelay(2);
             break;
-        case BACK:
+        case MODE_BACKWARD:
              DM_Motor_CAN_TxMessage(&CAN1_TxFrame,&DM_2325_Motor_1,Velocity_Mode,-0,speed_set,0,0,0);
             osDelay(2);
             DM_Motor_CAN_TxMessage(&CAN1_TxFrame,&DM_2325_Motor_2,Velocity_Mode,-0,-speed_set,0,0,0);
@@ -87,174 +78,208 @@ void Chassis_Motor_Control(uint8_t mode,float speed)
 
 }
 
-
-uint8_t Chassis_Control_HCSR04()
+uint8_t Stable_Less(uint8_t id, float threshold)
 {
-	if(start_flag  == 0)
-	{
-		mode_enum = CHASSIS_MODE_FORWARD_START;
-		start_flag = 1;
-	}
-
-
-    if(HCSR_Distance[1] < 20 && position_flag == 0 && mode_enum == CHASSIS_MODE_FORWARD_START)
-		{
-			position_flag = 1;
-		}//起步状态
-	else if( HCSR_Distance[1] > 50 && position_flag == 1 && mode_enum == CHASSIS_MODE_FORWARD_START )
-	{
-		position_flag = 0;
-		counter ++;
-	}//跑一条垄计数加一
-	
-	
-	if(counter == 5 && mode_enum == CHASSIS_MODE_FORWARD_START)
-	{
-		osDelay(900);
-		DM_2325_Stop();
-		mode_enum = CHASSIS_MODE_RIGHT;
-    counter = 0;
-	}//跑到底右拐
-
-    if(mode_enum == CHASSIS_MODE_RIGHT && HCSR_Distance[1] < 15 )
+    if(dist[id] < threshold)
     {
-        DM_2325_Stop();
-        mode_enum = CHASSIS_MODE_BACKWARD;
-			long_counter ++;
-    }//右拐到底
-		if(HCSR_Distance[0] < 30 && position_flag == 0 && mode_enum == CHASSIS_MODE_BACKWARD)
-	{
-		position_flag = 1;
-		counter ++;
-	}//跑一条垄检测
-    if(counter == 1 && position_flag == 1 && HCSR_Distance[0] > 50 &&  mode_enum == CHASSIS_MODE_BACKWARD)
-	{
-		DM_2325_Stop();
-		mode_enum = CHASSIS_MODE_LEFT;
-    counter = 0;
-	}//跑完左拐
-	  if(mode_enum == CHASSIS_MODE_LEFT && HCSR_Distance[0] < 15)
+        if(stable_cnt[id] < 3)
+            stable_cnt[id]++;
+    }
+    else
     {
-        DM_2325_Stop();
-        mode_enum = CHASSIS_MODE_BACKWARD;
-			position_flag = 0;
-			  long_counter ++;
-    }//左拐到底
-		if(mode_enum == CHASSIS_MODE_BACKWARD && long_counter == 2)
-		{
-			if(HCSR_Distance[1] < 30 && position_flag ==  0)
-			{		
-				counter ++;
-				position_flag = 1;
-			}
-			else if(HCSR_Distance[1] > 50 && position_flag == 1)
-			{
-				counter = 0;
-				mode_enum = CHASSIS_MODE_RIGHT;
-				DM_2325_Stop();
-			}
-		}
-	
-	
-	
-    return mode_enum; 
+        stable_cnt[id] = 0;
+    }
+
+    return (stable_cnt[id] >= 3);
 }
 
-void Chassis_GetValue_HCSR04() 
+uint8_t Stable_Greater(uint8_t id, float threshold)
 {
-    uint8_t mode = Chassis_Control_HCSR04();
-		value();
-    if(mode == CHASSIS_MODE_FORWARD_START)
-		{
-        /* 电机前进 */
-        Chassis_Motor_Control(FORWARD,speed);
-				
-		if(HCSR_Distance[0] > 8 ||HCSR_Distance[2] > 8 )
-        {
-            new_state = SERVO_RIGHT;
-        }
-     else if(HCSR_Distance[0] < 4 ||HCSR_Distance[2] < 4)
-        {
-            new_state = SERVO_LEFT;
-        }
-			else 
-			{
-					new_state = SERVO_INIT;
-			}
+    if(dist[id] > threshold)
+    {
+        if(stable_cnt[id] < 3)
+            stable_cnt[id]++;
+    }
+    else
+    {
+        stable_cnt[id] = 0;
+    }
 
-//        /* ---------- IMU航向修正 ---------- */
-//        else
-//        {
-//            if(ac_yaw > 1.5f )
-//            {
-//                new_state = SERVO_YAW_LEFT;
-//            }
-//            else if(ac_yaw < -1.5f )
-//            {
-//                new_state = SERVO_YAW_RIGHT;
-//            }
-//            else if(ac_yaw < 0.5f || ac_yaw > -0.5f)
-//            {
-//                new_state = SERVO_INIT;
-//            }
-//						
-//        }
+    return (stable_cnt[id] >= 3);
+}
 
-                servo_state = new_state;
+void Update_Ridge(uint8_t id)
+{
+    switch(chassis_ridge_state)
+    {
+        case OUT_RIDGE:
+            if(Stable_Less(id,20))
+                chassis_ridge_state = IN_RIDGE;
+            break;
 
-                switch(servo_state)
+        case IN_RIDGE:
+            if(Stable_Greater(id,70))
+            {
+                chassis_ridge_state = OUT_RIDGE;
+                ridge_count++;
+            }
+            break;
+    }
+}
+
+void Set_Mode(Chassis_Mode new_mode)
+{
+    mode = new_mode;
+    mode_start_time = HAL_GetTick();
+}
+
+uint8_t Mode_Timeout(uint32_t ms)
+{
+    return (HAL_GetTick() - mode_start_time > ms);
+}
+
+void Chassis_Control(void)
+{
+	static uint8_t cnt_flag = 0;
+	static uint8_t cnt_back_flag = 0;
+    switch(mode)
+    {
+        // ========= 前进 =========
+        case MODE_FORWARD_START:
+
+            Chassis_Motor_Control(MODE_FORWARD_START,speed);
+            Update_Ridge(1);
+            if(ridge_count >= 5)
+            {
+							osDelay(600);
+              DM_2325_Stop();
+              ridge_count = 0;
+              Set_Mode(MODE_TURN_RIGHT);
+            }
+            break;
+
+        // ========= 右转 =========
+        case MODE_TURN_RIGHT:
+						if(cnt_flag == 0)
+						{
+							direction_cnt ++;
+							mode_start_time = HAL_GetTick();
+							DM_2325_Stop();
+							cnt_flag = 1;
+						}
+							
+							DS3235_Control(MODE_TURN,85);
+							if(HAL_GetTick() - mode_start_time < 500)
+							{
+								break;
+							}
+							Chassis_Motor_Control(MODE_TURN_RIGHT,speed);
+								if(HAL_GetTick() - mode_start_time < 1000)
+							{
+								break;
+							}
+							if( Stable_Less(1,9) && Stable_Less(3,9))
+            {
+                DM_2325_Stop();
+							cnt_back_flag = 0;
+                Set_Mode(MODE_BACKWARD);
+            }
+
+            break;
+						
+        // ========= 左转 =========
+        case MODE_TURN_LEFT:
+					if(cnt_flag == 1)
+					{
+						direction_cnt ++;
+						mode_start_time = HAL_GetTick();
+						DM_2325_Stop();
+						cnt_flag = 0;
+					}
+						
+            DS3235_Control(MODE_TURN,85);
+						if(HAL_GetTick() - mode_start_time < 500)
+							{
+								break;
+							}
+            Chassis_Motor_Control(MODE_TURN_LEFT,speed);
+								if(HAL_GetTick() - mode_start_time < 1000)
+							{
+								break;
+							}
+            if( Stable_Less(0,9) && Stable_Less(2,9))
+            {
+                DM_2325_Stop();
+							cnt_back_flag = 0;
+                Set_Mode(MODE_BACKWARD);
+								
+            }					
+
+					
+            break;
+        // ========= 后退 =========
+        case MODE_BACKWARD:
+						if(cnt_back_flag == 0)
+						{
+							mode_start_time = HAL_GetTick();
+							DM_2325_Stop();
+							cnt_back_flag = 1;
+						}
+							DS3235_Control(MODE_FORWARD,0);
+						if(HAL_GetTick() - mode_start_time < 500)
+						{
+							break;
+						}
+             
+             Chassis_Motor_Control(MODE_BACKWARD,speed);
+						if(direction_cnt < 5 && direction_cnt %2 != 0)
+            {
+                Update_Ridge(0);
+                while(ridge_count >= 1)
                 {
-
-                    case SERVO_INIT:
-						 DS3235_Angle_Init();
-                        break;
-
-                    case SERVO_LEFT:      // 1 4
-                        DS3235_SetAngle(1,10);
-//                        DS3235_SetAngle(4,30);
-                        break;
-
-                    case SERVO_RIGHT:     // 2 3
-//                        DS3235_SetAngle(2,30);
-                        DS3235_SetAngle(2,10);
-                        break;
-
-                    case SERVO_YAW_LEFT:  // 1
-                        DS3235_SetAngle(1,10);
-                        break;
-
-                    case SERVO_YAW_RIGHT: // 2
-                        DS3235_SetAngle(2,10);
-                        break;
-
+                    DM_2325_Stop();
+                    ridge_count = 0;
+										osDelay(800);
+                    Set_Mode(MODE_TURN_LEFT);
                 }
-          }
-		if(mode == CHASSIS_MODE_RIGHT)
-		{
-			
-			DS3235_SetAngle(1,85);
-			DS3235_SetAngle(2,85);
-			DS3235_SetAngle(3,85);
-			DS3235_SetAngle(4,85);
-			osDelay(1000);
-      Chassis_Motor_Control(RIGHT,speed);
-			osDelay(2);
-		}
-		if(mode == CHASSIS_MODE_BACKWARD)
-		{
-            DS3235_Angle_Init();
-						osDelay(1000);
-            Chassis_Motor_Control(BACK,speed);
-		}
-    if(mode == CHASSIS_MODE_LEFT)
-     {
-            DS3235_SetAngle(1,85);
-						DS3235_SetAngle(2,85);
-						DS3235_SetAngle(3,85);
-						DS3235_SetAngle(4,85);
-            osDelay(1000);
-            Chassis_Motor_Control(LEFT,speed);
-        }
+            }
+            else if (direction_cnt < 5 && direction_cnt %2 == 0)
+            {
+                Update_Ridge(1);
+                while(ridge_count >= 1)
+                {
+                    DM_2325_Stop();
+                    ridge_count = 0;
+										osDelay(800);
+                    Set_Mode(MODE_TURN_RIGHT);
+                }
+            }
+            else if(direction_cnt == 5)
+            {
+							Update_Ridge(1);
+                while(Stable_Less(1,9) && Stable_Less(3,9))
+                {
+                    DM_2325_Stop();
+                    Set_Mode(MODE_TURN_LEFT);
+									direction_cnt = 6;
+                }
+            }
+            else if(direction_cnt == 6)
+            {
+                if(Stable_Less(1,9) && Stable_Less(3,9))
+                {
+                    DM_2325_Stop();
+                    Set_Mode(MODE_BACKWARD);
+                }
+								if(Stable_Less(1,20) && Stable_Less(3,20) && Stable_Less(0,20) && Stable_Less(2,20))
+                {
+                    DM_2325_Stop();
+                }
+            }
+            
+            break;
+            
+    }
 }
 
 void Chassis_Task(void *argument);
@@ -278,7 +303,7 @@ void Chassis_Task(void *argument)
 	for(;;)
 	{
 
-		Chassis_GetValue_HCSR04();
+		Chassis_Control();
 		osDelay(1);
 	}
 }

@@ -1,15 +1,15 @@
-noodles\event_groups.o: ../Middlewares/Third_Party/FreeRTOS/Source/event_groups.c
-noodles\event_groups.o: C:\Keil_v5\ARM\ARMCC\Bin\..\include\stdlib.h
-noodles\event_groups.o: ../Middlewares/Third_Party/FreeRTOS/Source/include/FreeRTOS.h
-noodles\event_groups.o: C:\Keil_v5\ARM\ARMCC\Bin\..\include\stddef.h
-noodles\event_groups.o: C:\Keil_v5\ARM\ARMCC\Bin\..\include\stdint.h
-noodles\event_groups.o: ../Core/Inc/FreeRTOSConfig.h
-noodles\event_groups.o: ../Middlewares/Third_Party/FreeRTOS/Source/include/projdefs.h
-noodles\event_groups.o: ../Middlewares/Third_Party/FreeRTOS/Source/include/portable.h
-noodles\event_groups.o: ../Middlewares/Third_Party/FreeRTOS/Source/include/deprecated_definitions.h
-noodles\event_groups.o: ../Middlewares/Third_Party/FreeRTOS/Source/portable/RVDS/ARM_CM4F/portmacro.h
-noodles\event_groups.o: ../Middlewares/Third_Party/FreeRTOS/Source/include/mpu_wrappers.h
-noodles\event_groups.o: ../Middlewares/Third_Party/FreeRTOS/Source/include/task.h
-noodles\event_groups.o: ../Middlewares/Third_Party/FreeRTOS/Source/include/list.h
-noodles\event_groups.o: ../Middlewares/Third_Party/FreeRTOS/Source/include/timers.h
-noodles\event_groups.o: ../Middlewares/Third_Party/FreeRTOS/Source/include/event_groups.h
+noodles/event_groups.o: \
+  ..\Middlewares\Third_Party\FreeRTOS\Source\event_groups.c \
+  C:\Keil_v5\ARM\ARMCLANG\include\stdlib.h \
+  ..\Middlewares\Third_Party\FreeRTOS\Source\include\FreeRTOS.h \
+  C:\Keil_v5\ARM\ARMCLANG\include\stddef.h \
+  C:\Keil_v5\ARM\ARMCLANG\include\stdint.h ..\Core\Inc\FreeRTOSConfig.h \
+  ..\Middlewares\Third_Party\FreeRTOS\Source\include\projdefs.h \
+  ..\Middlewares\Third_Party\FreeRTOS\Source\include\portable.h \
+  ..\Middlewares\Third_Party\FreeRTOS\Source\include\deprecated_definitions.h \
+  ..\Middlewares\Third_Party\FreeRTOS\Source\portable\RVDS\ARM_CM4F\portmacro.h \
+  ..\Middlewares\Third_Party\FreeRTOS\Source\include\mpu_wrappers.h \
+  ..\Middlewares\Third_Party\FreeRTOS\Source\include\task.h \
+  ..\Middlewares\Third_Party\FreeRTOS\Source\include\list.h \
+  ..\Middlewares\Third_Party\FreeRTOS\Source\include\timers.h \
+  ..\Middlewares\Third_Party\FreeRTOS\Source\include\event_groups.h

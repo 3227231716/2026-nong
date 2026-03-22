@@ -10,8 +10,8 @@ uint16_t TRIG_PINS[4] = {GPIO_PIN_1, GPIO_PIN_5, GPIO_PIN_6, GPIO_PIN_2};
 GPIO_TypeDef* ECHO_PORTS[4] = {GPIOF, GPIOE, GPIOE, GPIOB};
 uint16_t ECHO_PINS[4] = {GPIO_PIN_0, GPIO_PIN_4, GPIO_PIN_12, GPIO_PIN_0};
 
-float HCSR_Distance[4];
-float Last_Distance[4] = {0};
+float dist[4];
+float last_dist[4];
 
 void Delay_us(uint16_t us)
 {
@@ -66,6 +66,11 @@ float Get_Distance(uint8_t id)
 
     // 计算距离
     float distance = pulse_width * 0.017f;
+		
+//		if(distance > 400 || distance <= 0)
+//        distance = last_dist[id];
+//    else
+//        last_dist[id] = distance;
 
 //    if(distance < 2 || distance > 400)
 //        return 0;
@@ -75,18 +80,18 @@ float Get_Distance(uint8_t id)
 
 float Median_Filter(uint8_t id)
 {
-    float buf[5];
+    float buf[3];
 
-    for(int i=0;i<5;i++)
+    for(int i=0;i<3;i++)
     {
         buf[i] = Get_Distance(id);
         osDelay(5);
     }
 
     // 排序
-    for(int i=0;i<4;i++)
+    for(int i=0;i<2;i++)
     {
-        for(int j=i+1;j<5;j++)
+        for(int j=i+1;j<3;j++)
         {
             if(buf[i] > buf[j])
             {
@@ -98,23 +103,6 @@ float Median_Filter(uint8_t id)
     }
 
     return buf[2];   // 返回中值
-}
-
-float Jump_Filter(uint8_t id, float new_value)
-{
-    if(Last_Distance[id] == 0)
-    {
-        Last_Distance[id] = new_value;
-        return new_value;
-    }
-
-    if(fabs(new_value - Last_Distance[id]) > 200) // 50cm跳变
-    {
-        return Last_Distance[id];
-    }
-
-    Last_Distance[id] = new_value;
-    return new_value;
 }
 
 void HCSR04_Get_Value_Task(void *argument);
@@ -134,24 +122,21 @@ void HCSR04_Get_Value_Task_Init(void)
 }
 
 uint8_t id = 0;
+void HCSR04_GetValue()
+{
 
+}
 void HCSR04_Get_Value_Task(void *argument)
 {
     for(;;)
     {
-        for(uint8_t i = 0; i < 4; i++)
+	        for(uint8_t i = 0; i < 4; i++)
         {
             float distance;
-
             // 中值滤波
             distance = Median_Filter(i);
-
-            // 跳变抑制
-//            distance = Jump_Filter(i, distance);
-
-            HCSR_Distance[i] = distance;
-
-            osDelay(2);
+            dist[i] = distance;
+            osDelay(5);
         }
     }
 }

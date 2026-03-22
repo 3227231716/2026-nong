@@ -1,54 +1,49 @@
-noodles\tof050.o: ..\Users\Application\TOF050\TOF050.c
-noodles\tof050.o: ..\Users\Application\TOF050\TOF050.h
-noodles\tof050.o: ../Core/Inc/main.h
-noodles\tof050.o: ../Drivers/STM32F4xx_HAL_Driver/Inc/stm32f4xx_hal.h
-noodles\tof050.o: ../Core/Inc/stm32f4xx_hal_conf.h
-noodles\tof050.o: ../Drivers/STM32F4xx_HAL_Driver/Inc/stm32f4xx_hal_rcc.h
-noodles\tof050.o: ../Drivers/STM32F4xx_HAL_Driver/Inc/stm32f4xx_hal_def.h
-noodles\tof050.o: ../Drivers/CMSIS/Device/ST/STM32F4xx/Include/stm32f4xx.h
-noodles\tof050.o: ../Drivers/CMSIS/Device/ST/STM32F4xx/Include/stm32f427xx.h
-noodles\tof050.o: ../Drivers/CMSIS/Include/core_cm4.h
-noodles\tof050.o: C:\Keil_v5\ARM\ARMCC\Bin\..\include\stdint.h
-noodles\tof050.o: ../Drivers/CMSIS/Include/cmsis_version.h
-noodles\tof050.o: ../Drivers/CMSIS/Include/cmsis_compiler.h
-noodles\tof050.o: ../Drivers/CMSIS/Include/cmsis_armcc.h
-noodles\tof050.o: ../Drivers/CMSIS/Include/mpu_armv7.h
-noodles\tof050.o: ../Drivers/CMSIS/Device/ST/STM32F4xx/Include/system_stm32f4xx.h
-noodles\tof050.o: ../Drivers/STM32F4xx_HAL_Driver/Inc/stm32f4xx_hal.h
-noodles\tof050.o: ../Drivers/STM32F4xx_HAL_Driver/Inc/Legacy/stm32_hal_legacy.h
-noodles\tof050.o: C:\Keil_v5\ARM\ARMCC\Bin\..\include\stddef.h
-noodles\tof050.o: ../Drivers/STM32F4xx_HAL_Driver/Inc/stm32f4xx_hal_rcc_ex.h
-noodles\tof050.o: ../Drivers/STM32F4xx_HAL_Driver/Inc/stm32f4xx_hal_gpio.h
-noodles\tof050.o: ../Drivers/STM32F4xx_HAL_Driver/Inc/stm32f4xx_hal_gpio_ex.h
-noodles\tof050.o: ../Drivers/STM32F4xx_HAL_Driver/Inc/stm32f4xx_hal_exti.h
-noodles\tof050.o: ../Drivers/STM32F4xx_HAL_Driver/Inc/stm32f4xx_hal_dma.h
-noodles\tof050.o: ../Drivers/STM32F4xx_HAL_Driver/Inc/stm32f4xx_hal_dma_ex.h
-noodles\tof050.o: ../Drivers/STM32F4xx_HAL_Driver/Inc/stm32f4xx_hal_cortex.h
-noodles\tof050.o: ../Drivers/STM32F4xx_HAL_Driver/Inc/stm32f4xx_hal_can.h
-noodles\tof050.o: ../Drivers/STM32F4xx_HAL_Driver/Inc/stm32f4xx_hal_flash.h
-noodles\tof050.o: ../Drivers/STM32F4xx_HAL_Driver/Inc/stm32f4xx_hal_flash_ex.h
-noodles\tof050.o: ../Drivers/STM32F4xx_HAL_Driver/Inc/stm32f4xx_hal_flash_ramfunc.h
-noodles\tof050.o: ../Drivers/STM32F4xx_HAL_Driver/Inc/stm32f4xx_hal_pwr.h
-noodles\tof050.o: ../Drivers/STM32F4xx_HAL_Driver/Inc/stm32f4xx_hal_pwr_ex.h
-noodles\tof050.o: ../Drivers/STM32F4xx_HAL_Driver/Inc/stm32f4xx_hal_tim.h
-noodles\tof050.o: ../Drivers/STM32F4xx_HAL_Driver/Inc/stm32f4xx_hal_tim_ex.h
-noodles\tof050.o: ../Drivers/STM32F4xx_HAL_Driver/Inc/stm32f4xx_hal_uart.h
-noodles\tof050.o: ../Core/Inc/usart.h
-noodles\tof050.o: ../Users/BSP/bsp_uart.h
-noodles\tof050.o: ../Middlewares/Third_Party/FreeRTOS/Source/CMSIS_RTOS_V2/cmsis_os.h
-noodles\tof050.o: ../Middlewares/Third_Party/FreeRTOS/Source/include/FreeRTOS.h
-noodles\tof050.o: ../Core/Inc/FreeRTOSConfig.h
-noodles\tof050.o: ../Middlewares/Third_Party/FreeRTOS/Source/include/projdefs.h
-noodles\tof050.o: ../Middlewares/Third_Party/FreeRTOS/Source/include/portable.h
-noodles\tof050.o: ../Middlewares/Third_Party/FreeRTOS/Source/include/deprecated_definitions.h
-noodles\tof050.o: ../Middlewares/Third_Party/FreeRTOS/Source/portable/RVDS/ARM_CM4F/portmacro.h
-noodles\tof050.o: ../Middlewares/Third_Party/FreeRTOS/Source/include/mpu_wrappers.h
-noodles\tof050.o: ../Middlewares/Third_Party/FreeRTOS/Source/include/task.h
-noodles\tof050.o: ../Middlewares/Third_Party/FreeRTOS/Source/include/list.h
-noodles\tof050.o: ../Middlewares/Third_Party/FreeRTOS/Source/CMSIS_RTOS_V2/cmsis_os2.h
-noodles\tof050.o: C:\Keil_v5\ARM\ARMCC\Bin\..\include\string.h
-noodles\tof050.o: ../Users/Application/Chassis/Chassis.h
-noodles\tof050.o: ../Users/BSP/dm_motor.h
-noodles\tof050.o: ../Users/BSP/bsp_can.h
-noodles\tof050.o: ../Core/Inc/can.h
-noodles\tof050.o: ../Users/Application/DS3235/DS3235.h
+noodles/tof050.o: ..\Users\Application\TOF050\TOF050.c \
+  ..\Users\Application\TOF050\TOF050.h ..\Core\Inc\main.h \
+  ..\Drivers\STM32F4xx_HAL_Driver\Inc\stm32f4xx_hal.h \
+  ..\Core\Inc\stm32f4xx_hal_conf.h \
+  ..\Drivers\STM32F4xx_HAL_Driver\Inc\stm32f4xx_hal_rcc.h \
+  ..\Drivers\STM32F4xx_HAL_Driver\Inc\stm32f4xx_hal_def.h \
+  ..\Drivers\CMSIS\Device\ST\STM32F4xx\Include\stm32f4xx.h \
+  ..\Drivers\CMSIS\Device\ST\STM32F4xx\Include\stm32f427xx.h \
+  ..\Drivers\CMSIS\Include\core_cm4.h \
+  C:\Keil_v5\ARM\ARMCLANG\include\stdint.h \
+  C:\Users\28038\Desktop\Noodles\Drivers\CMSIS\Include\cmsis_version.h \
+  C:\Users\28038\Desktop\Noodles\Drivers\CMSIS\Include\cmsis_compiler.h \
+  C:\Users\28038\Desktop\Noodles\Drivers\CMSIS\Include\cmsis_armclang.h \
+  C:\Users\28038\Desktop\Noodles\Drivers\CMSIS\Include\mpu_armv7.h \
+  ..\Drivers\CMSIS\Device\ST\STM32F4xx\Include\system_stm32f4xx.h \
+  ..\Drivers\STM32F4xx_HAL_Driver\Inc\Legacy\stm32_hal_legacy.h \
+  C:\Keil_v5\ARM\ARMCLANG\include\stddef.h \
+  ..\Drivers\STM32F4xx_HAL_Driver\Inc\stm32f4xx_hal_rcc_ex.h \
+  ..\Drivers\STM32F4xx_HAL_Driver\Inc\stm32f4xx_hal_gpio.h \
+  ..\Drivers\STM32F4xx_HAL_Driver\Inc\stm32f4xx_hal_gpio_ex.h \
+  ..\Drivers\STM32F4xx_HAL_Driver\Inc\stm32f4xx_hal_exti.h \
+  ..\Drivers\STM32F4xx_HAL_Driver\Inc\stm32f4xx_hal_dma.h \
+  ..\Drivers\STM32F4xx_HAL_Driver\Inc\stm32f4xx_hal_dma_ex.h \
+  ..\Drivers\STM32F4xx_HAL_Driver\Inc\stm32f4xx_hal_cortex.h \
+  ..\Drivers\STM32F4xx_HAL_Driver\Inc\stm32f4xx_hal_can.h \
+  ..\Drivers\STM32F4xx_HAL_Driver\Inc\stm32f4xx_hal_flash.h \
+  ..\Drivers\STM32F4xx_HAL_Driver\Inc\stm32f4xx_hal_flash_ex.h \
+  ..\Drivers\STM32F4xx_HAL_Driver\Inc\stm32f4xx_hal_flash_ramfunc.h \
+  ..\Drivers\STM32F4xx_HAL_Driver\Inc\stm32f4xx_hal_pwr.h \
+  ..\Drivers\STM32F4xx_HAL_Driver\Inc\stm32f4xx_hal_pwr_ex.h \
+  ..\Drivers\STM32F4xx_HAL_Driver\Inc\stm32f4xx_hal_tim.h \
+  ..\Drivers\STM32F4xx_HAL_Driver\Inc\stm32f4xx_hal_tim_ex.h \
+  ..\Drivers\STM32F4xx_HAL_Driver\Inc\stm32f4xx_hal_uart.h \
+  ..\Core\Inc\usart.h ..\Users\BSP\bsp_uart.h \
+  ..\Middlewares\Third_Party\FreeRTOS\Source\CMSIS_RTOS_V2\cmsis_os.h \
+  ..\Middlewares\Third_Party\FreeRTOS\Source\include\FreeRTOS.h \
+  ..\Core\Inc\FreeRTOSConfig.h \
+  ..\Middlewares\Third_Party\FreeRTOS\Source\include\projdefs.h \
+  ..\Middlewares\Third_Party\FreeRTOS\Source\include\portable.h \
+  ..\Middlewares\Third_Party\FreeRTOS\Source\include\deprecated_definitions.h \
+  ..\Middlewares\Third_Party\FreeRTOS\Source\portable\RVDS\ARM_CM4F\portmacro.h \
+  ..\Middlewares\Third_Party\FreeRTOS\Source\include\mpu_wrappers.h \
+  ..\Middlewares\Third_Party\FreeRTOS\Source\include\task.h \
+  ..\Middlewares\Third_Party\FreeRTOS\Source\include\list.h \
+  ..\Middlewares\Third_Party\FreeRTOS\Source\CMSIS_RTOS_V2\cmsis_os2.h \
+  C:\Keil_v5\ARM\ARMCLANG\include\string.h \
+  ..\Users\Application\Chassis\Chassis.h ..\Users\BSP\dm_motor.h \
+  ..\Users\BSP\bsp_can.h ..\Core\Inc\can.h \
+  ..\Users\Application\DS3235\DS3235.h

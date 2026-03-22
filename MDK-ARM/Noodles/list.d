@@ -1,12 +1,11 @@
-noodles\list.o: ../Middlewares/Third_Party/FreeRTOS/Source/list.c
-noodles\list.o: C:\Keil_v5\ARM\ARMCC\Bin\..\include\stdlib.h
-noodles\list.o: ../Middlewares/Third_Party/FreeRTOS/Source/include/FreeRTOS.h
-noodles\list.o: C:\Keil_v5\ARM\ARMCC\Bin\..\include\stddef.h
-noodles\list.o: C:\Keil_v5\ARM\ARMCC\Bin\..\include\stdint.h
-noodles\list.o: ../Core/Inc/FreeRTOSConfig.h
-noodles\list.o: ../Middlewares/Third_Party/FreeRTOS/Source/include/projdefs.h
-noodles\list.o: ../Middlewares/Third_Party/FreeRTOS/Source/include/portable.h
-noodles\list.o: ../Middlewares/Third_Party/FreeRTOS/Source/include/deprecated_definitions.h
-noodles\list.o: ../Middlewares/Third_Party/FreeRTOS/Source/portable/RVDS/ARM_CM4F/portmacro.h
-noodles\list.o: ../Middlewares/Third_Party/FreeRTOS/Source/include/mpu_wrappers.h
-noodles\list.o: ../Middlewares/Third_Party/FreeRTOS/Source/include/list.h
+noodles/list.o: ..\Middlewares\Third_Party\FreeRTOS\Source\list.c \
+  C:\Keil_v5\ARM\ARMCLANG\include\stdlib.h \
+  ..\Middlewares\Third_Party\FreeRTOS\Source\include\FreeRTOS.h \
+  C:\Keil_v5\ARM\ARMCLANG\include\stddef.h \
+  C:\Keil_v5\ARM\ARMCLANG\include\stdint.h ..\Core\Inc\FreeRTOSConfig.h \
+  ..\Middlewares\Third_Party\FreeRTOS\Source\include\projdefs.h \
+  ..\Middlewares\Third_Party\FreeRTOS\Source\include\portable.h \
+  ..\Middlewares\Third_Party\FreeRTOS\Source\include\deprecated_definitions.h \
+  ..\Middlewares\Third_Party\FreeRTOS\Source\portable\RVDS\ARM_CM4F\portmacro.h \
+  ..\Middlewares\Third_Party\FreeRTOS\Source\include\mpu_wrappers.h \
+  ..\Middlewares\Third_Party\FreeRTOS\Source\include\list.h
