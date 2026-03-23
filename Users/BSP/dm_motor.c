@@ -29,6 +29,12 @@ DM_Motor_Info_Typedef DM_2325_Motor_4 = {
         .Master_ID = 0x14,
     },
 };
+DM_Motor_Info_Typedef DM_2325_Motor_5 = {
+    .CANFrameInfo = {
+        .CAN_ID = 0x05,
+        .Master_ID = 0x15,
+    },
+};
 
 /* 私有函数：整型转浮点 */
 static float uint_to_float(int x_int, float x_min, float x_max, int bits)
@@ -43,17 +49,19 @@ static int float_to_uint(float x_float, float x_min, float x_max, int bits)
 {
     float span = x_max - x_min;
     float offset = x_min;
-    if (x_float > x_max) x_float = x_max;
-    if (x_float < x_min) x_float = x_min;
+    if (x_float > x_max)
+        x_float = x_max;
+    if (x_float < x_min)
+        x_float = x_min;
     return (int)((x_float - offset) * ((float)((1 << bits) - 1)) / span);
 }
 
 /**
-  * @brief 发送电机使能/失能等命令
-  * @param TxFrame   CAN发送帧指针
-  * @param CAN_ID    目标电机的CAN_ID
-  * @param CMD       命令（见DM_Motor_CMD_e）
-  */
+ * @brief 发送电机使能/失能等命令
+ * @param TxFrame   CAN发送帧指针
+ * @param CAN_ID    目标电机的CAN_ID
+ * @param CMD       命令（见DM_Motor_CMD_e）
+ */
 void DM_Motor_Command(CAN_TxFrame_TypeDef *TxFrame, uint16_t CAN_ID, uint8_t CMD)
 {
     // 配置CAN帧头
@@ -71,20 +79,20 @@ void DM_Motor_Command(CAN_TxFrame_TypeDef *TxFrame, uint16_t CAN_ID, uint8_t CMD
 
     switch (CMD)
     {
-        case Motor_Enable:
-            TxFrame->Data[7] = 0xFC;
-            break;
-        case Motor_Disable:
-            TxFrame->Data[7] = 0xFD;
-            break;
-        case Motor_Save_Zero_Position:
-            TxFrame->Data[7] = 0xFE;
-            break;
-        case Motor_Clear_Error:
-            TxFrame->Data[7] = 0xFB;
-            break;
-        default:
-            return; // 未知命令，不发送
+    case Motor_Enable:
+        TxFrame->Data[7] = 0xFC;
+        break;
+    case Motor_Disable:
+        TxFrame->Data[7] = 0xFD;
+        break;
+    case Motor_Save_Zero_Position:
+        TxFrame->Data[7] = 0xFE;
+        break;
+    case Motor_Clear_Error:
+        TxFrame->Data[7] = 0xFB;
+        break;
+    default:
+        return; // 未知命令，不发送
     }
 
     // 发送CAN报文（经典CAN）
@@ -92,10 +100,10 @@ void DM_Motor_Command(CAN_TxFrame_TypeDef *TxFrame, uint16_t CAN_ID, uint8_t CMD
 }
 
 /**
-  * @brief 电机数据更新函数（从接收到的反馈帧解析）
-  * @param Data      接收到的8字节数据
-  * @param DM_Motor  目标电机结构体指针
-  */
+ * @brief 电机数据更新函数（从接收到的反馈帧解析）
+ * @param Data      接收到的8字节数据
+ * @param DM_Motor  目标电机结构体指针
+ */
 void DM_Motor_Info_Update(uint8_t *Data, DM_Motor_Info_Typedef *DM_Motor)
 {
     DM_Motor->ID = Data[0] & 0x0F;
@@ -114,20 +122,19 @@ void DM_Motor_Info_Update(uint8_t *Data, DM_Motor_Info_Typedef *DM_Motor)
 
     DM_Motor->Data.Temperature_MOS = (float)Data[6];
     DM_Motor->Data.Temperature_Rotor = (float)Data[7];
-	
 }
 
 /**
-  * @brief 发送电机控制指令（支持三种模式）
-  * @param TxFrame   CAN发送帧指针
-  * @param DM_Motor  目标电机结构体指针
-  * @param Mode      模式（MIT/位置速度/速度）
-  * @param Position  期望位置（MIT模式有效）
-  * @param Velocity  期望速度
-  * @param KP        比例系数（MIT模式有效）
-  * @param KD        微分系数（MIT模式有效）
-  * @param Torque    期望扭矩（MIT模式有效）
-  */
+ * @brief 发送电机控制指令（支持三种模式）
+ * @param TxFrame   CAN发送帧指针
+ * @param DM_Motor  目标电机结构体指针
+ * @param Mode      模式（MIT/位置速度/速度）
+ * @param Position  期望位置（MIT模式有效）
+ * @param Velocity  期望速度
+ * @param KP        比例系数（MIT模式有效）
+ * @param KD        微分系数（MIT模式有效）
+ * @param Torque    期望扭矩（MIT模式有效）
+ */
 void DM_Motor_CAN_TxMessage(CAN_TxFrame_TypeDef *TxFrame, DM_Motor_Info_Typedef *DM_Motor,
                             uint8_t Mode, float Position, float Velocity,
                             float KP, float KD, float Torque)
@@ -149,9 +156,9 @@ void DM_Motor_CAN_TxMessage(CAN_TxFrame_TypeDef *TxFrame, DM_Motor_Info_Typedef 
         // 浮点转整型
         Position_Tmp = float_to_uint(Position, -DM_MOTOR_P_MAX, DM_MOTOR_P_MAX, 16);
         Velocity_Tmp = float_to_uint(Velocity, -DM_MOTOR_V_MAX, DM_MOTOR_V_MAX, 12);
-        Torque_Tmp   = float_to_uint(Torque,   -DM_MOTOR_T_MAX, DM_MOTOR_T_MAX, 12);
-        KP_Tmp       = float_to_uint(KP,       0, 500, 12);
-        KD_Tmp       = float_to_uint(KD,       0, 5,   12);
+        Torque_Tmp = float_to_uint(Torque, -DM_MOTOR_T_MAX, DM_MOTOR_T_MAX, 12);
+        KP_Tmp = float_to_uint(KP, 0, 500, 12);
+        KD_Tmp = float_to_uint(KD, 0, 5, 12);
 
         // 设置CAN ID
         TxFrame->Header.StdId = DM_Motor->CANFrameInfo.CAN_ID;
@@ -176,8 +183,8 @@ void DM_Motor_CAN_TxMessage(CAN_TxFrame_TypeDef *TxFrame, DM_Motor_Info_Typedef 
         uint8_t *p_vel = (uint8_t *)&Velocity;
         for (int i = 0; i < 4; i++)
         {
-            TxFrame->Data[i]   = p_pos[i];
-            TxFrame->Data[i+4] = p_vel[i];
+            TxFrame->Data[i] = p_pos[i];
+            TxFrame->Data[i + 4] = p_vel[i];
         }
     }
     else if (Mode == Velocity_Mode)
@@ -203,24 +210,26 @@ void DM_Motor_CAN_TxMessage(CAN_TxFrame_TypeDef *TxFrame, DM_Motor_Info_Typedef 
 
 void DM_2325_Init(void)
 {
-	DM_Motor_Command(&CAN1_TxFrame, DM_2325_Motor_1.CANFrameInfo.CAN_ID, Motor_Enable); 
-	HAL_Delay(2);
-  DM_Motor_Command(&CAN1_TxFrame, DM_2325_Motor_2.CANFrameInfo.CAN_ID, Motor_Enable); 
-	HAL_Delay(2);
-  DM_Motor_Command(&CAN1_TxFrame, DM_2325_Motor_3.CANFrameInfo.CAN_ID, Motor_Enable); 
-	HAL_Delay(2);
-  DM_Motor_Command(&CAN1_TxFrame, DM_2325_Motor_4.CANFrameInfo.CAN_ID, Motor_Enable); 
-	HAL_Delay(2);
+    DM_Motor_Command(&CAN1_TxFrame, DM_2325_Motor_1.CANFrameInfo.CAN_ID, Motor_Enable);
+    HAL_Delay(2);
+    DM_Motor_Command(&CAN1_TxFrame, DM_2325_Motor_2.CANFrameInfo.CAN_ID, Motor_Enable);
+    HAL_Delay(2);
+    DM_Motor_Command(&CAN1_TxFrame, DM_2325_Motor_3.CANFrameInfo.CAN_ID, Motor_Enable);
+    HAL_Delay(2);
+    DM_Motor_Command(&CAN1_TxFrame, DM_2325_Motor_4.CANFrameInfo.CAN_ID, Motor_Enable);
+    HAL_Delay(2);
+    DM_Motor_Command(&CAN1_TxFrame, DM_2325_Motor_5.CANFrameInfo.CAN_ID, Motor_Enable);
+    HAL_Delay(2);
 }
 
 void DM_2325_Stop(void)
 {
-        DM_Motor_CAN_TxMessage(&CAN1_TxFrame,&DM_2325_Motor_1,Velocity_Mode,0,0,0,0,0);
-        osDelay(2);
-        DM_Motor_CAN_TxMessage(&CAN1_TxFrame,&DM_2325_Motor_2,Velocity_Mode,0,0,0,0,0);
-        osDelay(2);
-        DM_Motor_CAN_TxMessage(&CAN1_TxFrame,&DM_2325_Motor_3,Velocity_Mode,0,0,0,0,0);
-        osDelay(2);
-        DM_Motor_CAN_TxMessage(&CAN1_TxFrame,&DM_2325_Motor_4,Velocity_Mode,0,0,0,0,0);
-	osDelay(2);
+    DM_Motor_CAN_TxMessage(&CAN1_TxFrame, &DM_2325_Motor_1, Velocity_Mode, 0, 0, 0, 0, 0);
+    osDelay(2);
+    DM_Motor_CAN_TxMessage(&CAN1_TxFrame, &DM_2325_Motor_2, Velocity_Mode, 0, 0, 0, 0, 0);
+    osDelay(2);
+    DM_Motor_CAN_TxMessage(&CAN1_TxFrame, &DM_2325_Motor_3, Velocity_Mode, 0, 0, 0, 0, 0);
+    osDelay(2);
+    DM_Motor_CAN_TxMessage(&CAN1_TxFrame, &DM_2325_Motor_4, Velocity_Mode, 0, 0, 0, 0, 0);
+    osDelay(2);
 }

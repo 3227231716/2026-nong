@@ -19,10 +19,17 @@ typedef enum
     MODE_TURN_LEFT
 } Chassis_Mode;
 
+typedef enum
+{
+    SERVO_YAW_RIGHT,
+    SERVO_YAW_LEFT,
+    SERVO_RIGHT,
+    SERVO_LEFT,
+    SERVO_INIT
+} Servo_State;
+
 void Chassis_Init(void);
 void Chassis_Task_Init(void);
 void Chassis_Control(void);
-
-
 
 #endif
