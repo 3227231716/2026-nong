@@ -3,7 +3,16 @@
 
 #include "main.h"
 
-extern float dist[4];
+extern int dist[4];
+
+typedef struct
+{
+    float x;   // 当前估计值
+    float p;   // 估计误差
+    float q;   // 过程噪声
+    float r;   // 测量噪声
+    float k;   // 卡尔曼增益
+} Kalman_t;
 
 void HCSR04_Init(void);
 float Get_Distance(uint8_t id);

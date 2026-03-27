@@ -8,10 +8,10 @@ noodles/stm32f4xx_hal_flash_ex.o: \
   ..\Drivers\CMSIS\Device\ST\STM32F4xx\Include\stm32f427xx.h \
   ..\Drivers\CMSIS\Include\core_cm4.h \
   C:\Keil_v5\ARM\ARMCLANG\include\stdint.h \
-  c:\Users\28038\Desktop\Noodles\Drivers\CMSIS\Include\cmsis_version.h \
-  c:\Users\28038\Desktop\Noodles\Drivers\CMSIS\Include\cmsis_compiler.h \
-  c:\Users\28038\Desktop\Noodles\Drivers\CMSIS\Include\cmsis_armclang.h \
-  c:\Users\28038\Desktop\Noodles\Drivers\CMSIS\Include\mpu_armv7.h \
+  C:\Users\28038\Desktop\Noodles\Drivers\CMSIS\Include\cmsis_version.h \
+  C:\Users\28038\Desktop\Noodles\Drivers\CMSIS\Include\cmsis_compiler.h \
+  C:\Users\28038\Desktop\Noodles\Drivers\CMSIS\Include\cmsis_armclang.h \
+  C:\Users\28038\Desktop\Noodles\Drivers\CMSIS\Include\mpu_armv7.h \
   ..\Drivers\CMSIS\Device\ST\STM32F4xx\Include\system_stm32f4xx.h \
   ..\Drivers\STM32F4xx_HAL_Driver\Inc\Legacy\stm32_hal_legacy.h \
   C:\Keil_v5\ARM\ARMCLANG\include\stddef.h \

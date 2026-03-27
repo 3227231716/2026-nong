@@ -51,10 +51,20 @@ void HWT_GetValue(void)
 							}
 						}
 }
-void value(void){
-	float yaw = IMU_Z;
-	osDelay(50);
-	ac_yaw = IMU_Z - IMU_init_data;
-	if(ac_yaw > 180)
-		ac_yaw = -(ac_yaw - 180);
+
+void value(void)
+{
+    static uint32_t last_time = 0;
+
+    if (HAL_GetTick() - last_time < 50)
+        return;
+
+    last_time = HAL_GetTick();
+
+    ac_yaw = IMU_Z - IMU_init_data;
+
+    if (ac_yaw > 180)
+        ac_yaw -= 360;
+    else if (ac_yaw < -180)
+        ac_yaw += 360;
 }

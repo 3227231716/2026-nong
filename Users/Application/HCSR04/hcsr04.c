@@ -10,7 +10,8 @@ uint16_t TRIG_PINS[4] = {GPIO_PIN_1, GPIO_PIN_5, GPIO_PIN_6, GPIO_PIN_2};
 GPIO_TypeDef *ECHO_PORTS[4] = {GPIOF, GPIOE, GPIOE, GPIOB};
 uint16_t ECHO_PINS[4] = {GPIO_PIN_0, GPIO_PIN_4, GPIO_PIN_12, GPIO_PIN_0};
 
-float dist[4];
+int dist[4];
+
 float last_dist[4];
 
 void Delay_us(uint16_t us)
@@ -37,12 +38,13 @@ float Get_Distance(uint8_t id)
     HAL_GPIO_WritePin(TRIG_PORTS[id], TRIG_PINS[id], GPIO_PIN_RESET);
 
     // 等待Echo变高
-    uint32_t start = HAL_GetTick();
-    while (HAL_GPIO_ReadPin(ECHO_PORTS[id], ECHO_PINS[id]) == GPIO_PIN_RESET)
-    {
-        if (HAL_GetTick() - start > 50)
-            break;
-    }
+		uint32_t timeout = 0;
+
+		while (HAL_GPIO_ReadPin(ECHO_PORTS[id], ECHO_PINS[id]) == GPIO_PIN_RESET)
+		{
+				if (timeout++ > 60000)  // 约60ms（自己调）
+						break;
+}
 
     // 清零计数器
     __HAL_TIM_SET_COUNTER(&htim5, 0);
@@ -50,14 +52,13 @@ float Get_Distance(uint8_t id)
     // 启动定时器
     HAL_TIM_Base_Start(&htim5);
 
-    start = HAL_GetTick();
+		timeout = 0;
 
-    // 等待Echo变低
-    while (HAL_GPIO_ReadPin(ECHO_PORTS[id], ECHO_PINS[id]) == GPIO_PIN_SET)
-    {
-        if (HAL_GetTick() - start > 50)
-            break;
-    }
+		while (HAL_GPIO_ReadPin(ECHO_PORTS[id], ECHO_PINS[id]) == GPIO_PIN_SET)
+		{
+				if (timeout++ > 60000)  // 约60ms（自己调）
+						break;
+		}
 
     // 读取计数值
     pulse_width = __HAL_TIM_GET_COUNTER(&htim5);
@@ -103,24 +104,50 @@ float Median_Filter(uint8_t id)
         }
     }
 
-    return buf[2]; // 返回中值
+    return buf[1]; // 返回中值
 }
 
-float Jump_Filter(uint8_t id, float new_value)
+
+
+//
+float Jump_Filter(uint8_t id, float new)
 {
-    if (dist[id] == 0)
-    {
-        last_dist[id] = new_value;
-        return new_value;
-    }
+    static float last[4] = {0};
 
-    if (fabs(new_value - last_dist[id]) > 200) // 50cm跳变
-    {
-        return last_dist[id];
-    }
+    if (new == 0)
+        return last[id];
 
-    last_dist[id] = new_value;
-    return new_value;
+    if (fabs(new - last[id]) > 200) // 超过100cm直接丢弃
+        return last[id];
+
+    last[id] = new;
+    return new;
+}
+//
+float Kalman_Filter(Kalman_t *k, float measurement)
+{
+    // 预测
+    k->p = k->p + k->q;
+
+    // 更新
+    k->k = k->p / (k->p + k->r);
+    k->x = k->x + k->k * (measurement - k->x);
+    k->p = (1 - k->k) * k->p;
+
+    return k->x;
+}
+
+Kalman_t kalman[4];
+
+void Kalman_Init()
+{
+    for (int i = 0; i < 4; i++)
+    {
+        kalman[i].x = 0;
+        kalman[i].p = 1;
+        kalman[i].q = 5.5; // 调大更灵敏
+        kalman[i].r = 100;  // 调大更平滑
+    }
 }
 
 void HCSR04_Get_Value_Task(void *argument);
@@ -136,6 +163,7 @@ void HCSR04_Get_Value_Task_Init(void)
 {
     HCSR04_Get_Value_TaskHandle = osThreadNew(HCSR04_Get_Value_Task, NULL, &HCSR04_Get_Value_Task_attributes);
     HCSR04_Init();
+		Kalman_Init();
 }
 
 uint8_t id = 0;
@@ -146,14 +174,16 @@ void HCSR04_Get_Value_Task(void *argument)
 {
     for (;;)
     {
-        for (uint8_t i = 0; i < 4; i++)
+        for (int i = 0; i < 4; i++)
         {
-            float distance;
-            // 中值滤波
-            distance = Jump_Filter(i, 50);
-            distance = Median_Filter(i);
-            dist[i] = distance;
-            osDelay(5);
+            float d = Get_Distance(i);
+
+            d = Jump_Filter(i, d);            // ① 去异常
+//            d = Kalman_Filter(&kalman[i], d); // ② 平滑
+
+            dist[i] = d;
+
+            osDelay(10);
         }
     }
 }

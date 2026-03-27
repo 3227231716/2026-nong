@@ -119,7 +119,7 @@ void Update_Ridge(uint8_t id)
         break;
 
     case IN_RIDGE:
-        if (Stable_Greater(id, 70))
+        if (Stable_Greater(id, 50))
         {
             chassis_ridge_state = OUT_RIDGE;
             ridge_count++;
@@ -132,211 +132,140 @@ void Set_Mode(Chassis_Mode new_mode)
 {
     mode = new_mode;
     mode_start_time = HAL_GetTick();
+    current_phase = PHASE_INIT; // 核心：重置子状态
+    ridge_count = 0;            // 顺手清空计步器
+    DM_2325_Stop();             // 切换状态前强制刹车,防止乱窜
 }
+
 
 uint8_t Mode_Timeout(uint32_t ms)
 {
     return (HAL_GetTick() - mode_start_time > ms);
 }
 
-void Yaw_Correct(void)
-{
-    if (dist[0] > 6)
-    {
-        new_state = SERVO_RIGHT;
-    }
-    else if (dist[2] < 4)
-    {
-        new_state = SERVO_LEFT;
-    }
-    else
-    {
-        new_state = SERVO_INIT;
-    }
-
-    /* ---------- IMU航向修正 ---------- */
-    if (ac_yaw > 1.5f)
-    {
-        new_state = SERVO_YAW_LEFT;
-    }
-    else if (ac_yaw < -1.5f)
-    {
-        new_state = SERVO_YAW_RIGHT;
-    }
-    else if (ac_yaw < 0.5f || ac_yaw > -0.5f)
-    {
-        new_state = SERVO_INIT;
-    }
-    servo_state = new_state;
-    switch (servo_state)
-    {
-    case SERVO_INIT:
-        DS3235_Angle_Init();
-        break;
-    case SERVO_LEFT:
-        DS3235_SetAngle(1, 10);
-        break;
-    case SERVO_RIGHT:
-        DS3235_SetAngle(2, 10);
-        break;
-    case SERVO_YAW_LEFT:
-        DS3235_SetAngle(1, 10);
-        break;
-    case SERVO_YAW_RIGHT:
-        DS3235_SetAngle(2, 10);
-        break;
-    }
-}
-
 void Chassis_Control(void)
 {
-    static uint8_t cnt_flag = 0;
-    static uint8_t cnt_back_flag = 0;
-    value();
+    value(); // 更新传感器数据
+
     switch (mode)
     {
-    //== == == == = 前进 == == == == =
-                                       case MODE_FORWARD_START:
-        Chassis_Motor_Control(MODE_FORWARD_START, speed);
-        Update_Ridge(1);
-
-        if (ridge_count >= 5)
-        {
-            osDelay(550);
-            DM_2325_Stop();
-            ridge_count = 0;
-            Set_Mode(MODE_TURN_RIGHT);
-        }
-        break;
-
-    //== == == == = 右转 == == == == =
-                                       case MODE_TURN_RIGHT:
-        if (cnt_flag == 0)
-        {
-            direction_cnt++;
-            mode_start_time = HAL_GetTick();
-            DM_2325_Stop();
-            cnt_flag = 1;
-        }
-
-        DS3235_Control(MODE_TURN, 85);
-        if (HAL_GetTick() - mode_start_time < 500)
-        {
-            break;
-        }
-        Chassis_Motor_Control(MODE_TURN_RIGHT, speed);
-        if (HAL_GetTick() - mode_start_time < 1000)
-        {
-            break;
-        }
-        if (Stable_Less(1, 11) && Stable_Less(3, 11))
-        {
-            DM_2325_Stop();
-            cnt_back_flag = 0;
-            Set_Mode(MODE_BACKWARD);
-        }
-
-        break;
-
-    //== == == == = 左转 == == == == =
-                                       case MODE_TURN_LEFT:
-        if (cnt_flag == 1)
-        {
-            direction_cnt++;
-            mode_start_time = HAL_GetTick();
-            DM_2325_Stop();
-            cnt_flag = 0;
-        }
-
-        DS3235_Control(MODE_TURN, 85);
-        if (HAL_GetTick() - mode_start_time < 500)
-        {
-            break;
-        }
-        Chassis_Motor_Control(MODE_TURN_LEFT, speed);
-        if (HAL_GetTick() - mode_start_time < 1000)
-        {
-            break;
-        }
-        if (Stable_Less(0, 11) && Stable_Less(2, 11))
-        {
-            DM_2325_Stop();
-            cnt_back_flag = 0;
-            Set_Mode(MODE_BACKWARD);
-        }
-
-        break;
-    //== == == == = 后退 == == == == =
-                                       case MODE_BACKWARD:
-        if (cnt_back_flag == 0)
-        {
-            mode_start_time = HAL_GetTick();
-            DM_2325_Stop();
-            cnt_back_flag = 1;
-        }
-        DS3235_Control(MODE_FORWARD, 0);
-        if (HAL_GetTick() - mode_start_time < 500)
-        {
-            break;
-        }
-
-        Chassis_Motor_Control(MODE_BACKWARD, speed);
-        if (direction_cnt < 5 && direction_cnt % 2 != 0)
-        {
-            Update_Ridge(0);
-            while (ridge_count >= 1)
-            {
-                osDelay(250);
-                DM_2325_Stop();
-                ridge_count = 0;
-                Set_Mode(MODE_TURN_LEFT);
-            }
-        }
-        else if (direction_cnt < 5 && direction_cnt % 2 == 0)
-        {
+    case MODE_FORWARD_START:
+        if (current_phase == PHASE_INIT) {
+            Chassis_Motor_Control(MODE_FORWARD_START, speed);
+            current_phase = PHASE_RUNNING;
+        } 
+        else if (current_phase == PHASE_RUNNING) {
             Update_Ridge(1);
-            while (ridge_count >= 1)
-            {
-                osDelay(250);
-                DM_2325_Stop();
-                ridge_count = 0;
+            if (ridge_count >= 5) {
+                
+                mode_start_time = HAL_GetTick(); // 记录准备延时的时间
+                current_phase = PHASE_DELAY_STOP;
+            }
+        } 
+        else if (current_phase == PHASE_DELAY_STOP) {
+            if (Mode_Timeout(750)) { // 完美替代 osDelay(550)
+								DM_2325_Stop();
                 Set_Mode(MODE_TURN_RIGHT);
             }
         }
-        else if (direction_cnt == 5)
-        {
-            while (Stable_Less(1, 11) && Stable_Less(3, 11))
-            {
-                DM_2325_Stop();
-                DS3235_Control(MODE_TURN, 85);
-                osDelay(600);
-                Chassis_Motor_Control(MODE_TURN_LEFT, speed);
-                direction_cnt = 6;
-            }
-        }
-        else if (direction_cnt == 6)
-        {
-            if (Stable_Less(1, 9) && Stable_Less(3, 9))
-            {
-                DM_2325_Stop();
-                Set_Mode(MODE_BACKWARD);
-            }
-            if (Stable_Less(1, 20) && Stable_Less(3, 20) && Stable_Less(0, 20) && Stable_Less(2, 20))
-            {
-                DM_Motor_Command(&CAN1_TxFrame, DM_2325_Motor_1.CANFrameInfo.CAN_ID, Motor_Disable);
-                HAL_Delay(2);
-                DM_Motor_Command(&CAN1_TxFrame, DM_2325_Motor_2.CANFrameInfo.CAN_ID, Motor_Disable);
-                HAL_Delay(2);
-                DM_Motor_Command(&CAN1_TxFrame, DM_2325_Motor_3.CANFrameInfo.CAN_ID, Motor_Disable);
-                HAL_Delay(2);
-                DM_Motor_Command(&CAN1_TxFrame, DM_2325_Motor_4.CANFrameInfo.CAN_ID, Motor_Disable);
-                HAL_Delay(2);
-            }
-        }
+        break;
 
+    case MODE_TURN_RIGHT:
+    case MODE_TURN_LEFT:
+    {
+        Chassis_Mode target_dir = (mode == MODE_TURN_RIGHT) ? MODE_TURN_RIGHT : MODE_TURN_LEFT;
+        uint8_t sensor_a = (mode == MODE_TURN_RIGHT) ? 1 : 0;
+        uint8_t sensor_b = (mode == MODE_TURN_RIGHT) ? 3 : 2;
+
+        if (current_phase == PHASE_INIT) {
+            direction_cnt++;
+            DS3235_Control(MODE_TURN, 85);
+            mode_start_time = HAL_GetTick();
+            current_phase = PHASE_WAIT_SERVO;
+        } 
+        else if (current_phase == PHASE_WAIT_SERVO) {
+            if (Mode_Timeout(500)) {
+                Chassis_Motor_Control(target_dir, speed);
+                mode_start_time = HAL_GetTick(); // 重新计时,用于电机启动缓冲
+                current_phase = PHASE_RUNNING;
+            }
+        } 
+        else if (current_phase == PHASE_RUNNING) {
+            // 等待电机跑满 500ms (因为上面是500,你原来逻辑是1000,差值就是500) 后再检测传感器
+            if (Mode_Timeout(500)) {
+                if (Stable_Less(sensor_a, 8) && Stable_Less(sensor_b, 8)) {
+                    Set_Mode(MODE_BACKWARD);
+                }
+            }
+        }
+        break;
+    }
+
+    case MODE_BACKWARD:
+        if (current_phase == PHASE_INIT) {
+            DS3235_Control(MODE_FORWARD, 0);
+            mode_start_time = HAL_GetTick();
+            current_phase = PHASE_WAIT_SERVO;
+        } 
+        else if (current_phase == PHASE_WAIT_SERVO) {
+            if (Mode_Timeout(500)) {
+                Chassis_Motor_Control(MODE_BACKWARD, speed);
+                current_phase = PHASE_RUNNING;
+            }
+        } 
+        else if (current_phase == PHASE_RUNNING) {
+            // 正常倒车巡线检测
+            if (direction_cnt < 5) {
+                uint8_t sensor_id = (direction_cnt % 2 != 0) ? 0 : 1;
+                Update_Ridge(sensor_id);
+                if (ridge_count >= 1) {
+                
+                    mode_start_time = HAL_GetTick();
+                    current_phase = PHASE_DELAY_STOP; // 进入倒车延时阶段
+                }
+            } 
+            else if (direction_cnt == 5) {
+                if (Stable_Less(1, 8) && Stable_Less(3, 8)) {
+                    DM_2325_Stop();
+                    DS3235_Control(MODE_TURN, 85);
+                    mode_start_time = HAL_GetTick();
+                    current_phase = PHASE_DELAY_STOP; // 复用延时阶段处理 600ms 等待
+                }
+            } 
+            else if (direction_cnt == 6) {
+                if (Stable_Less(0, 9) && Stable_Less(2, 9)) {
+                    Set_Mode(MODE_BACKWARD); // 重新触发后退初始化
+                }
+                if (Stable_Less(1, 20) && Stable_Less(3, 20) && Stable_Less(0, 20) && Stable_Less(2, 20)) {
+                    // 四路触发,彻底锁死电机
+                    DM_Motor_Command(&CAN1_TxFrame, DM_2325_Motor_1.CANFrameInfo.CAN_ID, Motor_Disable);
+                    DM_Motor_Command(&CAN1_TxFrame, DM_2325_Motor_2.CANFrameInfo.CAN_ID, Motor_Disable);
+                    DM_Motor_Command(&CAN1_TxFrame, DM_2325_Motor_3.CANFrameInfo.CAN_ID, Motor_Disable);
+                    DM_Motor_Command(&CAN1_TxFrame, DM_2325_Motor_4.CANFrameInfo.CAN_ID, Motor_Disable);
+                    current_phase = 99; // 挂起状态机
+                }
+            }
+        } 
+        else if (current_phase == PHASE_DELAY_STOP) {
+            // 处理倒车过程中的各种非阻塞延时
+            if (direction_cnt < 5) {
+                if (Mode_Timeout(300)) { // 替代原来的 osDelay(250)
+										DM_2325_Stop();
+                    Set_Mode((direction_cnt % 2 != 0) ? MODE_TURN_LEFT : MODE_TURN_RIGHT);
+                }
+            } 
+            else if (direction_cnt == 5) {
+                if (Mode_Timeout(600)) { // 替代原来的 osDelay(600)
+                    Chassis_Motor_Control(MODE_TURN_LEFT, speed);
+                    direction_cnt = 6;
+                    current_phase = PHASE_RUNNING; // 切回运行状态检测停止条件
+                }
+            }
+        }
         break;
     }
 }
+
 
 void Chassis_Task(void *argument);
 osThreadId_t Chassis_TaskHandle;
