@@ -16,7 +16,8 @@ typedef enum
     MODE_FORWARD_START,
     MODE_TURN_RIGHT,
     MODE_BACKWARD,
-    MODE_TURN_LEFT
+    MODE_TURN_LEFT,
+    MODE_END
 } Chassis_Mode;
 
 typedef enum
