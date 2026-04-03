@@ -36,7 +36,7 @@ typedef enum {
     PHASE_DELAY_STOP   // 触发条件后的缓冲延时阶段
 } State_Phase;
 
-static State_Phase current_phase = PHASE_INIT;
+ static State_Phase current_phase = PHASE_INIT;
 
 
 

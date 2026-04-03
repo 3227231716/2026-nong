@@ -3,7 +3,8 @@
 
 #include "main.h"
 
-extern int dist[4];
+extern float dist[4];
+extern volatile uint8_t dist_updated;
 
 typedef struct
 {

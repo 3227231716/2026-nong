@@ -75,7 +75,7 @@ void MX_FREERTOS_Init(void); /* (MISRA C 2004 rule 8.1) */
 void MX_FREERTOS_Init(void) {
   /* USER CODE BEGIN Init */
 
-	TOF_Get_Value_Task_Init();
+//	TOF_Get_Value_Task_Init();
 	Chassis_Task_Init();
 	HCSR04_Get_Value_Task_Init();
   /* USER CODE END Init */

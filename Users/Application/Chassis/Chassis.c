@@ -7,8 +7,8 @@
 #include "HWT101CT.h"
 #include "hcsr04.h"
 
-float speed1 = 7.5f;
-float speed2 = 10.0f;
+float speed1 = 5.5f;
+float speed2 = 5.5f;
 
 uint8_t mode_enum = 0;
 
@@ -20,7 +20,8 @@ uint8_t mode_enum = 0;
 extern CAN_TxFrame_TypeDef CAN1_TxFrame; // 声明全局CAN发送帧
 
 uint8_t ridge_count = 0;
-uint8_t stable_cnt[4] = {0};
+uint8_t stable_less_cnt[4] = {0};
+uint8_t stable_greater_cnt[4] = {0};
 
 uint32_t mode_start_time = 0;
 uint8_t mode = 0;
@@ -84,30 +85,30 @@ uint8_t Stable_Less(uint8_t id, float threshold)
 {
     if (dist[id] < threshold)
     {
-        if (stable_cnt[id] < 3)
-            stable_cnt[id]++;
+        if (stable_less_cnt[id] < 2)
+            stable_less_cnt[id]++;
     }
     else
     {
-        stable_cnt[id] = 0;
+        stable_less_cnt[id] = 0;
     }
 
-    return (stable_cnt[id] >= 3);
+    return (stable_less_cnt[id] >= 2);
 }
 
 uint8_t Stable_Greater(uint8_t id, float threshold)
 {
     if (dist[id] > threshold)
     {
-        if (stable_cnt[id] < 3)
-            stable_cnt[id]++;
+        if (stable_greater_cnt[id] < 2)
+            stable_greater_cnt[id]++;
     }
     else
     {
-        stable_cnt[id] = 0;
+        stable_greater_cnt[id] = 0;
     }
 
-    return (stable_cnt[id] >= 3);
+    return (stable_greater_cnt[id] >= 2);
 }
 
 void Update_Ridge(uint8_t id)
@@ -115,12 +116,12 @@ void Update_Ridge(uint8_t id)
     switch (chassis_ridge_state)
     {
     case OUT_RIDGE:
-        if (Stable_Less(id, 10))
+        if (Stable_Less(id, 15))
             chassis_ridge_state = IN_RIDGE;
         break;
 
     case IN_RIDGE:
-        if (Stable_Greater(id, 100))
+        if (Stable_Greater(id, 50))
         {
             chassis_ridge_state = OUT_RIDGE;
             ridge_count++;
@@ -143,31 +144,82 @@ uint8_t Mode_Timeout(uint32_t ms)
     return (HAL_GetTick() - mode_start_time > ms);
 }
 
+void Yaw_Correct(void)
+{
+//    if (dist[0] > 4 || dist[2] < 3)
+//    {
+//        new_state = SERVO_LEFT;
+//    }
+//    else if (dist[0] < 3 || dist[2] > 4)
+//    {
+//        new_state = SERVO_RIGHT;
+//    }
+//    else if (dist[0] == 4 || dist[2] == 4)
+//    {
+//        new_state = SERVO_INIT;
+//    }
+
+    /* ---------- IMU航向修正 ---------- */
+    if (ac_yaw > 1.5f)
+    {
+        new_state = SERVO_YAW_LEFT;
+    }
+    else if (ac_yaw < -1.5f)
+    {
+        new_state = SERVO_YAW_RIGHT;
+    }
+    else if (ac_yaw < 0.5f || ac_yaw > -0.5f)
+    {
+        new_state = SERVO_INIT;
+    }
+
+    servo_state = new_state;
+
+    switch (servo_state)
+    {
+    case SERVO_INIT:
+        DS3235_Angle_Init();
+        break;
+    case SERVO_LEFT:
+        DS3235_SetAngle(1, 10);
+        break;
+    case SERVO_RIGHT:
+        DS3235_SetAngle(2, 10);
+        break;
+    case SERVO_YAW_LEFT:
+        DS3235_SetAngle(1, 10);
+        break;
+    case SERVO_YAW_RIGHT:
+        DS3235_SetAngle(2, 10);
+        break;
+    }
+}
+
 void Chassis_Control(void)
 {
     value(); // 更新传感器数据
-
     switch (mode)
     {
     case MODE_FORWARD_START:
+        Yaw_Correct();
         if (current_phase == PHASE_INIT)
         {
             Chassis_Motor_Control(MODE_FORWARD_START, speed2);
-            current_phase = PHASE_RUNNING;
+					  current_phase = PHASE_RUNNING;
         }
         else if (current_phase == PHASE_RUNNING)
+//				if(current_phase == PHASE_RUNNING)
         {
-            Update_Ridge(1);
+						Update_Ridge(1);
             if (ridge_count >= 5)
             {
-
                 mode_start_time = HAL_GetTick(); // 记录准备延时的时间
                 current_phase = PHASE_DELAY_STOP;
             }
         }
         else if (current_phase == PHASE_DELAY_STOP)
         {
-            if (Mode_Timeout(100))
+            if (Mode_Timeout(500))
             { 
                 DM_2325_Stop();
                 Set_Mode(MODE_TURN_RIGHT);
@@ -314,7 +366,7 @@ void Chassis_Task(void *argument)
     for (;;)
     {
 
-       // Chassis_Control();
+        Chassis_Control();
         osDelay(1);
     }
 }

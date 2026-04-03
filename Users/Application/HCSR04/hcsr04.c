@@ -10,9 +10,12 @@ uint16_t TRIG_PINS[4] = {GPIO_PIN_1, GPIO_PIN_5, GPIO_PIN_6, GPIO_PIN_2};
 GPIO_TypeDef *ECHO_PORTS[4] = {GPIOF, GPIOE, GPIOE, GPIOB};
 uint16_t ECHO_PINS[4] = {GPIO_PIN_0, GPIO_PIN_4, GPIO_PIN_12, GPIO_PIN_0};
 
-int dist[4];
+float dist[4];
+
 
 float last_dist[4];
+
+#define HCSR04_LPF_ALPHA 0.650f
 
 void Delay_us(uint16_t us)
 {
@@ -38,12 +41,12 @@ float Get_Distance(uint8_t id)
     HAL_GPIO_WritePin(TRIG_PORTS[id], TRIG_PINS[id], GPIO_PIN_RESET);
 
     // 等待Echo变高
-		uint32_t timeout = 0;
+        uint32_t timeout = 0;
 
-		while (HAL_GPIO_ReadPin(ECHO_PORTS[id], ECHO_PINS[id]) == GPIO_PIN_RESET)
-		{
-				if (timeout++ > 60000)  // 约60ms（自己调）
-						break;
+        while (HAL_GPIO_ReadPin(ECHO_PORTS[id], ECHO_PINS[id]) == GPIO_PIN_RESET)
+        {
+                if (timeout++ > 60000)  // 约60ms（自己调）
+                        break;
 }
 
     // 清零计数器
@@ -52,13 +55,13 @@ float Get_Distance(uint8_t id)
     // 启动定时器
     HAL_TIM_Base_Start(&htim5);
 
-		timeout = 0;
+        timeout = 0;
 
-		while (HAL_GPIO_ReadPin(ECHO_PORTS[id], ECHO_PINS[id]) == GPIO_PIN_SET)
-		{
-				if (timeout++ > 60000)  // 约60ms（自己调）
-						break;
-		}
+        while (HAL_GPIO_ReadPin(ECHO_PORTS[id], ECHO_PINS[id]) == GPIO_PIN_SET)
+        {
+                if (timeout++ > 60000)  // 约60ms（自己调）
+                        break;
+        }
 
     // 读取计数值
     pulse_width = __HAL_TIM_GET_COUNTER(&htim5);
@@ -69,7 +72,7 @@ float Get_Distance(uint8_t id)
     // 计算距离
     float distance = pulse_width * 0.017f;
 
-    //		if(distance > 400 || distance <= 0)
+    //        if(distance > 400 || distance <= 0)
     //        distance = last_dist[id];
     //    else
     //        last_dist[id] = distance;
@@ -123,6 +126,23 @@ float Jump_Filter(uint8_t id, float new)
     last[id] = new;
     return new;
 }
+
+float LowPass_Filter(uint8_t id, float input)
+{
+    static float y[4] = {0};
+    static uint8_t initialized[4] = {0};
+
+    // 首次赋值直接跟随输入，避免上电初始阶段被 0 拉低。
+    if (!initialized[id])
+    {
+        y[id] = input;
+        initialized[id] = 1;
+        return y[id];
+    }
+
+    y[id] = HCSR04_LPF_ALPHA * input + (1.0f - HCSR04_LPF_ALPHA) * y[id];
+    return y[id];
+}
 //
 float Kalman_Filter(Kalman_t *k, float measurement)
 {
@@ -163,7 +183,7 @@ void HCSR04_Get_Value_Task_Init(void)
 {
     HCSR04_Get_Value_TaskHandle = osThreadNew(HCSR04_Get_Value_Task, NULL, &HCSR04_Get_Value_Task_attributes);
     HCSR04_Init();
-		Kalman_Init();
+        Kalman_Init();
 }
 
 uint8_t id = 0;
@@ -178,11 +198,10 @@ void HCSR04_Get_Value_Task(void *argument)
         {
             float d = Get_Distance(i);
 
-            d = Jump_Filter(i, d);            // ① 去异常
-//            d = Kalman_Filter(&kalman[i], d); // ② 平滑
-
+//            d = Jump_Filter(i, d);            // ① 去异常
+            d = LowPass_Filter(i, d);         // ② 低通平滑
+//            d = Kalman_Filter(&kalman[i], d); // ② 平滑   	
             dist[i] = d;
-
             osDelay(10);
         }
     }
