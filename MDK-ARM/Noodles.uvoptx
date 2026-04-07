@@ -158,95 +158,70 @@
         <Ww>
           <count>0</count>
           <WinNumber>1</WinNumber>
-          <ItemText>TOF050_Read,0x0A</ItemText>
+          <ItemText>DS3235,0x0A</ItemText>
         </Ww>
         <Ww>
           <count>1</count>
           <WinNumber>1</WinNumber>
-          <ItemText>DS3235,0x0A</ItemText>
+          <ItemText>CAN1_RxFrame,0x0A</ItemText>
         </Ww>
         <Ww>
           <count>2</count>
           <WinNumber>1</WinNumber>
-          <ItemText>mode_enum</ItemText>
+          <ItemText>DM_2325_Motor_2</ItemText>
         </Ww>
         <Ww>
           <count>3</count>
           <WinNumber>1</WinNumber>
-          <ItemText>CAN1_RxFrame,0x0A</ItemText>
+          <ItemText>DM_2325_Motor_1</ItemText>
         </Ww>
         <Ww>
           <count>4</count>
           <WinNumber>1</WinNumber>
-          <ItemText>DM_2325_Motor_2</ItemText>
+          <ItemText>DM_2325_Motor_3</ItemText>
         </Ww>
         <Ww>
           <count>5</count>
           <WinNumber>1</WinNumber>
-          <ItemText>DM_2325_Motor_1</ItemText>
+          <ItemText>DM_2325_Motor_4</ItemText>
         </Ww>
         <Ww>
           <count>6</count>
           <WinNumber>1</WinNumber>
-          <ItemText>DM_2325_Motor_3</ItemText>
+          <ItemText>IMU_Z</ItemText>
         </Ww>
         <Ww>
           <count>7</count>
           <WinNumber>1</WinNumber>
-          <ItemText>DM_2325_Motor_4</ItemText>
+          <ItemText>IMU_init_data,0x0A</ItemText>
         </Ww>
         <Ww>
           <count>8</count>
           <WinNumber>1</WinNumber>
-          <ItemText>mode_enum</ItemText>
+          <ItemText>ac_yaw</ItemText>
         </Ww>
         <Ww>
           <count>9</count>
           <WinNumber>1</WinNumber>
-          <ItemText>IMU_Z</ItemText>
+          <ItemText>dist,0x0A</ItemText>
         </Ww>
         <Ww>
           <count>10</count>
           <WinNumber>1</WinNumber>
-          <ItemText>IMU_init_data,0x0A</ItemText>
+          <ItemText>direction_cnt</ItemText>
         </Ww>
         <Ww>
           <count>11</count>
           <WinNumber>1</WinNumber>
-          <ItemText>ac_yaw</ItemText>
+          <ItemText>mode</ItemText>
         </Ww>
         <Ww>
           <count>12</count>
           <WinNumber>1</WinNumber>
-          <ItemText>id</ItemText>
-        </Ww>
-        <Ww>
-          <count>13</count>
-          <WinNumber>1</WinNumber>
-          <ItemText>mode_enum</ItemText>
-        </Ww>
-        <Ww>
-          <count>14</count>
-          <WinNumber>1</WinNumber>
-          <ItemText>dist,0x0A</ItemText>
-        </Ww>
-        <Ww>
-          <count>15</count>
-          <WinNumber>1</WinNumber>
-          <ItemText>direction_cnt</ItemText>
-        </Ww>
-        <Ww>
-          <count>16</count>
-          <WinNumber>1</WinNumber>
-          <ItemText>mode</ItemText>
-        </Ww>
-        <Ww>
-          <count>17</count>
-          <WinNumber>1</WinNumber>
           <ItemText>ridge_state,0x0A</ItemText>
         </Ww>
         <Ww>
-          <count>18</count>
+          <count>13</count>
           <WinNumber>1</WinNumber>
           <ItemText>ridge_count,0x0A</ItemText>
         </Ww>

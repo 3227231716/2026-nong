@@ -183,13 +183,9 @@ void HCSR04_Get_Value_Task_Init(void)
 {
     HCSR04_Get_Value_TaskHandle = osThreadNew(HCSR04_Get_Value_Task, NULL, &HCSR04_Get_Value_Task_attributes);
     HCSR04_Init();
-        Kalman_Init();
+    Kalman_Init();
 }
 
-uint8_t id = 0;
-void HCSR04_GetValue()
-{
-}
 void HCSR04_Get_Value_Task(void *argument)
 {
     for (;;)
@@ -202,7 +198,7 @@ void HCSR04_Get_Value_Task(void *argument)
             d = LowPass_Filter(i, d);         // ② 低通平滑
 //            d = Kalman_Filter(&kalman[i], d); // ② 平滑   	
             dist[i] = d;
-            osDelay(10);
+            osDelay(5);
         }
     }
 }

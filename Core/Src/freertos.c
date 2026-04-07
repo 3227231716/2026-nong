@@ -29,6 +29,7 @@
 #include "DS3235.h"
 #include "Chassis.h"
 #include "HCSR04.h"
+#include "HWT101CT.h"
 /* USER CODE END Includes */
 
 /* Private typedef -----------------------------------------------------------*/
@@ -78,6 +79,7 @@ void MX_FREERTOS_Init(void) {
 //	TOF_Get_Value_Task_Init();
 	Chassis_Task_Init();
 	HCSR04_Get_Value_Task_Init();
+	HWT101CT_Get_Value_Task_Init();
   /* USER CODE END Init */
 
   /* USER CODE BEGIN RTOS_MUTEX */

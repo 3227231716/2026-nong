@@ -18,6 +18,9 @@ extern uint8_t value_IMU;        // 串口7陀螺仪数据接收暂存
 extern float ac_yaw;
 
 void HWT_GetValue(void);
-void value(void);
+void HWT101CT_Get_Value(void);
+
+void HWT101CT_Get_Value_Task_Init(void);
+void HWT101CT_Get_Value_Task(void *argument);
 
 #endif

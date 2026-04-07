@@ -85,5 +85,5 @@ void DM_Motor_CAN_TxMessage(CAN_TxFrame_TypeDef *TxFrame, DM_Motor_Info_Typedef 
                             float KP, float KD, float Torque);
 void DM_2325_Stop(void);
 void DM_2325_Init(void);
-
+void DM_2325_Disable(void);
 #endif

@@ -52,7 +52,7 @@ void HWT_GetValue(void)
 						}
 }
 
-void value(void)
+void HWT101CT_Get_Value(void)
 {
     static uint32_t last_time = 0;
 
@@ -67,4 +67,27 @@ void value(void)
         ac_yaw -= 360;
     else if (ac_yaw < -180)
         ac_yaw += 360;
+}
+
+void HWT101CT_Get_Value_Task(void *argument);
+osThreadId_t HWT101CT_Get_Value_Task_TaskHandle;
+
+const osThreadAttr_t HWT101CT_Get_Value_Task_attributes = {
+    .name = "HWT101CT_Get_Value_Task",
+    .stack_size = 512,
+    .priority = (osPriority_t)osPriorityNormal1,
+};
+
+void HWT101CT_Get_Value_Task_Init(void)
+{
+    HWT101CT_Get_Value_Task_TaskHandle = osThreadNew(HWT101CT_Get_Value_Task, NULL, &HWT101CT_Get_Value_Task_attributes);
+}
+
+void HWT101CT_Get_Value_Task(void *argument)
+{
+    for (;;)
+    {
+			HWT101CT_Get_Value();
+			osDelay(1);
+    }
 }

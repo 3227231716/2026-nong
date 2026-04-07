@@ -233,3 +233,17 @@ void DM_2325_Stop(void)
     DM_Motor_CAN_TxMessage(&CAN1_TxFrame, &DM_2325_Motor_4, Velocity_Mode, 0, 0, 0, 0, 0);
     osDelay(2);
 }
+
+void DM_2325_Disable(void)
+{
+    DM_Motor_Command(&CAN1_TxFrame, DM_2325_Motor_1.CANFrameInfo.CAN_ID, Motor_Disable);
+    HAL_Delay(2);
+    DM_Motor_Command(&CAN1_TxFrame, DM_2325_Motor_2.CANFrameInfo.CAN_ID, Motor_Disable);
+    HAL_Delay(2);
+    DM_Motor_Command(&CAN1_TxFrame, DM_2325_Motor_3.CANFrameInfo.CAN_ID, Motor_Disable);
+    HAL_Delay(2);
+    DM_Motor_Command(&CAN1_TxFrame, DM_2325_Motor_4.CANFrameInfo.CAN_ID, Motor_Disable);
+    HAL_Delay(2);
+    DM_Motor_Command(&CAN1_TxFrame, DM_2325_Motor_5.CANFrameInfo.CAN_ID, Motor_Disable);
+    HAL_Delay(2);
+}
