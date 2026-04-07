@@ -45,4 +45,5 @@ noodles/freertos.o: ..\Core\Src\freertos.c \
   ..\Users\Application\Chassis\Chassis.h ..\Users\BSP\dm_motor.h \
   ..\Users\BSP\bsp_can.h ..\Core\Inc\can.h \
   C:\Keil_v5\ARM\ARMCLANG\include\string.h \
-  ..\Users\Application\HCSR04\HCSR04.h
+  ..\Users\Application\HCSR04\HCSR04.h \
+  ..\Users\Application\HWT101CT\HWT101CT.h
