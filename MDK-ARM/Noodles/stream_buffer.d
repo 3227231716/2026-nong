@@ -1,9 +1,10 @@
 noodles/stream_buffer.o: \
   ..\Middlewares\Third_Party\FreeRTOS\Source\stream_buffer.c \
-  C:\Keil_v5\ARM\ARMCLANG\include\stdint.h \
-  C:\Keil_v5\ARM\ARMCLANG\include\string.h \
+  E:\Keil_v5\ARM\ARMCLANG\bin\..\include\stdint.h \
+  E:\Keil_v5\ARM\ARMCLANG\bin\..\include\string.h \
   ..\Middlewares\Third_Party\FreeRTOS\Source\include\FreeRTOS.h \
-  C:\Keil_v5\ARM\ARMCLANG\include\stddef.h ..\Core\Inc\FreeRTOSConfig.h \
+  E:\Keil_v5\ARM\ARMCLANG\bin\..\include\stddef.h \
+  ..\Core\Inc\FreeRTOSConfig.h \
   ..\Middlewares\Third_Party\FreeRTOS\Source\include\projdefs.h \
   ..\Middlewares\Third_Party\FreeRTOS\Source\include\portable.h \
   ..\Middlewares\Third_Party\FreeRTOS\Source\include\deprecated_definitions.h \

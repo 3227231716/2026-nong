@@ -32,6 +32,8 @@
 #include "bsp_uart.h"
 #include "TOF050.h"
 #include "HWT101CT.h"
+#include "can_motor_user.h"
+#include "can_motor_task.h"
 /* USER CODE END Includes */
 
 /* Private typedef -----------------------------------------------------------*/
@@ -100,14 +102,18 @@ int main(void)
   MX_CAN1_Init();
   MX_TIM2_Init();
   MX_USART6_UART_Init();
-  MX_TIM3_Init();
   MX_UART8_Init();
   MX_UART7_Init();
   MX_TIM4_Init();
   MX_TIM5_Init();
+  MX_TIM8_Init();
+  MX_CAN2_Init();
+  MX_TIM3_Init();
   /* USER CODE BEGIN 2 */
 	BSP_CAN_Init();
+  can_motor_init();
 	HAL_UART_Receive_IT(&huart7,(uint8_t *)&value_IMU,1);
+	HAL_UART_Receive_IT(&huart8, (uint8_t *)&uart8_flag, 1);
 	HAL_Delay(1000);
 	DM_2325_Init();
   /* USER CODE END 2 */

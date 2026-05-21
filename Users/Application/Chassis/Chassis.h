@@ -43,5 +43,7 @@ typedef enum {
 void Chassis_Init(void);
 void Chassis_Task_Init(void);
 void Chassis_Control(void);
+Chassis_Mode Chassis_GetMode(void);
+void Chassis_SetMode(Chassis_Mode new_mode);
 
 #endif

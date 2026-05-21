@@ -30,6 +30,8 @@
 #include "Chassis.h"
 #include "HCSR04.h"
 #include "HWT101CT.h"
+#include "can_motor_task.h"
+#include "can_motor_user.h"
 /* USER CODE END Includes */
 
 /* Private typedef -----------------------------------------------------------*/
@@ -80,6 +82,8 @@ void MX_FREERTOS_Init(void) {
 	Chassis_Task_Init();
 	HCSR04_Get_Value_Task_Init();
 	HWT101CT_Get_Value_Task_Init();
+	can_motor_init();             //
+	can_motor_task_init();        //
   /* USER CODE END Init */
 
   /* USER CODE BEGIN RTOS_MUTEX */

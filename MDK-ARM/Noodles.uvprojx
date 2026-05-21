@@ -10,8 +10,8 @@
       <TargetName>Noodles</TargetName>
       <ToolsetNumber>0x4</ToolsetNumber>
       <ToolsetName>ARM-ADS</ToolsetName>
-      <pArmCC>6210000::V6.21::ARMCLANG</pArmCC>
-      <pCCUsed>6210000::V6.21::ARMCLANG</pCCUsed>
+      <pArmCC>6220000::V6.22::ARMCLANG</pArmCC>
+      <pCCUsed>6220000::V6.22::ARMCLANG</pCCUsed>
       <uAC6>1</uAC6>
       <TargetOption>
         <TargetCommonOption>
@@ -341,7 +341,7 @@
               <MiscControls></MiscControls>
               <Define>USE_HAL_DRIVER,STM32F427xx</Define>
               <Undefine></Undefine>
-              <IncludePath>../Core/Inc;../Drivers/STM32F4xx_HAL_Driver/Inc;../Drivers/STM32F4xx_HAL_Driver/Inc/Legacy;../Drivers/CMSIS/Device/ST/STM32F4xx/Include;../Drivers/CMSIS/Include;../Users/Application/DS3235;../Users/BSP;../Users/Application/DM_Motor;../Users/Application/TOF050;../Middlewares/Third_Party/FreeRTOS/Source/include;../Middlewares/Third_Party/FreeRTOS/Source/CMSIS_RTOS_V2;../Middlewares/Third_Party/FreeRTOS/Source/portable/RVDS/ARM_CM4F;../Users/Application/Chassis;../Users/Application/HWT101CT;../Users/Application/HCSR04</IncludePath>
+              <IncludePath>../Core/Inc;../Drivers/STM32F4xx_HAL_Driver/Inc;../Drivers/STM32F4xx_HAL_Driver/Inc/Legacy;../Drivers/CMSIS/Device/ST/STM32F4xx/Include;../Drivers/CMSIS/Include;../Users/Application/DS3235;../Users/BSP;../Users/Application/DM_Motor;../Users/Application/TOF050;../Middlewares/Third_Party/FreeRTOS/Source/include;../Middlewares/Third_Party/FreeRTOS/Source/CMSIS_RTOS_V2;../Middlewares/Third_Party/FreeRTOS/Source/portable/RVDS/ARM_CM4F;../Users/Application/Chassis;../Users/Application/HWT101CT;../Users/Application/HCSR04;../Users/Algorithm;../Users/Application/POTATO</IncludePath>
             </VariousControls>
           </Cads>
           <Aads>
@@ -979,16 +979,6 @@
               <FilePath>..\Users\BSP\bsp_can.h</FilePath>
             </File>
             <File>
-              <FileName>TOF050.c</FileName>
-              <FileType>1</FileType>
-              <FilePath>..\Users\Application\TOF050\TOF050.c</FilePath>
-            </File>
-            <File>
-              <FileName>TOF050.h</FileName>
-              <FileType>5</FileType>
-              <FilePath>..\Users\Application\TOF050\TOF050.h</FilePath>
-            </File>
-            <File>
               <FileName>bsp_uart.c</FileName>
               <FileType>1</FileType>
               <FilePath>..\Users\BSP\bsp_uart.c</FilePath>
@@ -1037,6 +1027,56 @@
               <FileName>hcsr04.h</FileName>
               <FileType>5</FileType>
               <FilePath>..\Users\Application\HCSR04\hcsr04.h</FilePath>
+            </File>
+            <File>
+              <FileName>Can_Motor_drv.c</FileName>
+              <FileType>1</FileType>
+              <FilePath>..\Users\BSP\Can_Motor_drv.c</FilePath>
+            </File>
+            <File>
+              <FileName>can_motor_task.c</FileName>
+              <FileType>1</FileType>
+              <FilePath>..\Users\BSP\can_motor_task.c</FilePath>
+            </File>
+            <File>
+              <FileName>can_motor_user.c</FileName>
+              <FileType>1</FileType>
+              <FilePath>..\Users\BSP\can_motor_user.c</FilePath>
+            </File>
+            <File>
+              <FileName>Can_Motor_drv.h</FileName>
+              <FileType>5</FileType>
+              <FilePath>..\Users\BSP\Can_Motor_drv.h</FilePath>
+            </File>
+            <File>
+              <FileName>can_motor_task.h</FileName>
+              <FileType>5</FileType>
+              <FilePath>..\Users\BSP\can_motor_task.h</FilePath>
+            </File>
+            <File>
+              <FileName>can_motor_user.h</FileName>
+              <FileType>5</FileType>
+              <FilePath>..\Users\BSP\can_motor_user.h</FilePath>
+            </File>
+            <File>
+              <FileName>PID.h</FileName>
+              <FileType>5</FileType>
+              <FilePath>..\Users\Algorithm\PID.h</FilePath>
+            </File>
+            <File>
+              <FileName>PID.c</FileName>
+              <FileType>1</FileType>
+              <FilePath>..\Users\Algorithm\PID.c</FilePath>
+            </File>
+            <File>
+              <FileName>potato.c</FileName>
+              <FileType>1</FileType>
+              <FilePath>..\Users\Application\POTATO\potato.c</FilePath>
+            </File>
+            <File>
+              <FileName>potato.h</FileName>
+              <FileType>5</FileType>
+              <FilePath>..\Users\Application\POTATO\potato.h</FilePath>
             </File>
           </Files>
         </Group>

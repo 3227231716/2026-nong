@@ -1,9 +1,10 @@
 noodles/heap_4.o: \
   ..\Middlewares\Third_Party\FreeRTOS\Source\portable\MemMang\heap_4.c \
-  C:\Keil_v5\ARM\ARMCLANG\include\stdlib.h \
+  E:\Keil_v5\ARM\ARMCLANG\bin\..\include\stdlib.h \
   ..\Middlewares\Third_Party\FreeRTOS\Source\include\FreeRTOS.h \
-  C:\Keil_v5\ARM\ARMCLANG\include\stddef.h \
-  C:\Keil_v5\ARM\ARMCLANG\include\stdint.h ..\Core\Inc\FreeRTOSConfig.h \
+  E:\Keil_v5\ARM\ARMCLANG\bin\..\include\stddef.h \
+  E:\Keil_v5\ARM\ARMCLANG\bin\..\include\stdint.h \
+  ..\Core\Inc\FreeRTOSConfig.h \
   ..\Middlewares\Third_Party\FreeRTOS\Source\include\projdefs.h \
   ..\Middlewares\Third_Party\FreeRTOS\Source\include\portable.h \
   ..\Middlewares\Third_Party\FreeRTOS\Source\include\deprecated_definitions.h \

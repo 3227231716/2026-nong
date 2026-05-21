@@ -7,14 +7,14 @@ noodles/dm_motor.o: ..\Users\BSP\dm_motor.c ..\Users\BSP\dm_motor.h \
   ..\Drivers\CMSIS\Device\ST\STM32F4xx\Include\stm32f4xx.h \
   ..\Drivers\CMSIS\Device\ST\STM32F4xx\Include\stm32f427xx.h \
   ..\Drivers\CMSIS\Include\core_cm4.h \
-  C:\Keil_v5\ARM\ARMCLANG\include\stdint.h \
-  C:\Users\28038\Desktop\Noodles\Drivers\CMSIS\Include\cmsis_version.h \
-  C:\Users\28038\Desktop\Noodles\Drivers\CMSIS\Include\cmsis_compiler.h \
-  C:\Users\28038\Desktop\Noodles\Drivers\CMSIS\Include\cmsis_armclang.h \
-  C:\Users\28038\Desktop\Noodles\Drivers\CMSIS\Include\mpu_armv7.h \
+  E:\Keil_v5\ARM\ARMCLANG\bin\..\include\stdint.h \
+  ..\Drivers\CMSIS\Include\cmsis_version.h \
+  ..\Drivers\CMSIS\Include\cmsis_compiler.h \
+  ..\Drivers\CMSIS\Include\cmsis_armclang.h \
+  ..\Drivers\CMSIS\Include\mpu_armv7.h \
   ..\Drivers\CMSIS\Device\ST\STM32F4xx\Include\system_stm32f4xx.h \
   ..\Drivers\STM32F4xx_HAL_Driver\Inc\Legacy\stm32_hal_legacy.h \
-  C:\Keil_v5\ARM\ARMCLANG\include\stddef.h \
+  E:\Keil_v5\ARM\ARMCLANG\bin\..\include\stddef.h \
   ..\Drivers\STM32F4xx_HAL_Driver\Inc\stm32f4xx_hal_rcc_ex.h \
   ..\Drivers\STM32F4xx_HAL_Driver\Inc\stm32f4xx_hal_gpio.h \
   ..\Drivers\STM32F4xx_HAL_Driver\Inc\stm32f4xx_hal_gpio_ex.h \
@@ -31,7 +31,7 @@ noodles/dm_motor.o: ..\Users\BSP\dm_motor.c ..\Users\BSP\dm_motor.h \
   ..\Drivers\STM32F4xx_HAL_Driver\Inc\stm32f4xx_hal_tim.h \
   ..\Drivers\STM32F4xx_HAL_Driver\Inc\stm32f4xx_hal_tim_ex.h \
   ..\Drivers\STM32F4xx_HAL_Driver\Inc\stm32f4xx_hal_uart.h \
-  C:\Keil_v5\ARM\ARMCLANG\include\string.h \
+  E:\Keil_v5\ARM\ARMCLANG\bin\..\include\string.h \
   ..\Middlewares\Third_Party\FreeRTOS\Source\CMSIS_RTOS_V2\cmsis_os.h \
   ..\Middlewares\Third_Party\FreeRTOS\Source\include\FreeRTOS.h \
   ..\Core\Inc\FreeRTOSConfig.h \

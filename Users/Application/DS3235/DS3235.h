@@ -16,10 +16,13 @@ typedef enum
     MODE_TURN
 } DS3235_Mode;
 
-extern DS3235_Typedef DS3235[4];
+extern DS3235_Typedef DS3235[5];
 
-// 舵机角度控制函数（angle：0~180或0~270，根据实际模式）
-void DS3235_SetAngle(uint8_t id, uint16_t angle);
+// 全部舵机统一角度范围: 0~180度
+void DS3235_SetAngle(uint8_t id, int16_t angle);
+void DS3235_SetServo5Freq(uint16_t freq_hz);
+void DS3235_SetServo5Angle(int16_t angle);
+void DS3235_ControlServo5(uint16_t freq_hz, int16_t angle);
 void DS2325_Init(void);
 void DS3235_Angle_Init(void);
 void DS3235_Control(DS3235_Mode mode, int angle);

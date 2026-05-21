@@ -4,25 +4,29 @@
 #include "cmsis_os.h"
 #include "math.h"
 
-GPIO_TypeDef *TRIG_PORTS[4] = {GPIOF, GPIOE, GPIOE, GPIOC};
-uint16_t TRIG_PINS[4] = {GPIO_PIN_1, GPIO_PIN_5, GPIO_PIN_6, GPIO_PIN_2};
+GPIO_TypeDef *TRIG_PORTS[5] = {GPIOF, GPIOE, GPIOE, GPIOC, GPIOB};
+uint16_t TRIG_PINS[5] = {GPIO_PIN_1, GPIO_PIN_5, GPIO_PIN_6, GPIO_PIN_2, GPIO_PIN_1};
 
-GPIO_TypeDef *ECHO_PORTS[4] = {GPIOF, GPIOE, GPIOE, GPIOB};
-uint16_t ECHO_PINS[4] = {GPIO_PIN_0, GPIO_PIN_4, GPIO_PIN_12, GPIO_PIN_0};
+GPIO_TypeDef *ECHO_PORTS[5] = {GPIOF, GPIOE, GPIOE, GPIOB, GPIOC};
+uint16_t ECHO_PINS[5] = {GPIO_PIN_0, GPIO_PIN_4, GPIO_PIN_12, GPIO_PIN_0, GPIO_PIN_3};
 
-float dist[4];
+/* 通用距离输出：给贴墙、稳定判定等需要更平滑输入的模块使用 */
+float dist[5];
+/* 入垄检测专用距离输出：响应更快，仅供 Update_Ridge/Update_Ridge_Backward 使用 */
+float ridge_dist[5];
 
 
-float last_dist[4];
+float last_dist[5];
 
-#define HCSR04_LPF_ALPHA 0.650f
+/* 一阶IIR低通系数: 越大越跟随新值，越小越平滑但响应更慢 */
+#define HCSR04_LPF_ALPHA_RIDGE 0.800f
+#define HCSR04_LPF_ALPHA_SMOOTH 0.600f
 
 void Delay_us(uint16_t us)
 {
     __HAL_TIM_SET_COUNTER(&htim4, 0);
 
-    while (__HAL_TIM_GET_COUNTER(&htim4) < us)
-        ;
+    while (__HAL_TIM_GET_COUNTER(&htim4) < us);
 }
 
 void HCSR04_Init(void)
@@ -115,7 +119,7 @@ float Median_Filter(uint8_t id)
 //
 float Jump_Filter(uint8_t id, float new)
 {
-    static float last[4] = {0};
+    static float last[5] = {0};
 
     if (new == 0)
         return last[id];
@@ -127,47 +131,31 @@ float Jump_Filter(uint8_t id, float new)
     return new;
 }
 
-float LowPass_Filter(uint8_t id, float input)
+static float LowPass_Filter_With_State(uint8_t id, float input, float alpha, float *state, uint8_t *initialized)
 {
-    static float y[4] = {0};
-    static uint8_t initialized[4] = {0};
-
+    /* 可复用一阶低通核心：通过独立 state 实现“同一输入、不同滤波特性”并行输出 */
     // 首次赋值直接跟随输入，避免上电初始阶段被 0 拉低。
     if (!initialized[id])
     {
-        y[id] = input;
+        state[id] = input;
         initialized[id] = 1;
-        return y[id];
+        return state[id];
     }
 
-    y[id] = HCSR04_LPF_ALPHA * input + (1.0f - HCSR04_LPF_ALPHA) * y[id];
-    return y[id];
-}
-//
-float Kalman_Filter(Kalman_t *k, float measurement)
-{
-    // 预测
-    k->p = k->p + k->q;
-
-    // 更新
-    k->k = k->p / (k->p + k->r);
-    k->x = k->x + k->k * (measurement - k->x);
-    k->p = (1 - k->k) * k->p;
-
-    return k->x;
+    /* 一阶低通: y(k)=a*x(k)+(1-a)*y(k-1)，按通道选择 a 兼顾灵敏与平滑 */
+    state[id] = alpha * input + (1.0f - alpha) * state[id];
+    return state[id];
 }
 
-Kalman_t kalman[4];
-
-void Kalman_Init()
+float LowPass_Filter(uint8_t id, float input)
 {
-    for (int i = 0; i < 4; i++)
-    {
-        kalman[i].x = 0;
-        kalman[i].p = 1;
-        kalman[i].q = 5.5; // 调大更灵敏
-        kalman[i].r = 100;  // 调大更平滑
-    }
+    static float smooth_state[5] = {0};
+    static uint8_t smooth_initialized[5] = {0};
+
+    return LowPass_Filter_With_State(id, input,
+                                     HCSR04_LPF_ALPHA_SMOOTH,
+                                     smooth_state,
+                                     smooth_initialized);
 }
 
 void HCSR04_Get_Value_Task(void *argument);
@@ -183,21 +171,36 @@ void HCSR04_Get_Value_Task_Init(void)
 {
     HCSR04_Get_Value_TaskHandle = osThreadNew(HCSR04_Get_Value_Task, NULL, &HCSR04_Get_Value_Task_attributes);
     HCSR04_Init();
-    Kalman_Init();
 }
 
 void HCSR04_Get_Value_Task(void *argument)
 {
+    /* 入垄专用滤波状态与通用滤波状态分离，防止相互影响 */
+    static float ridge_state[5] = {0};
+    static uint8_t ridge_initialized[5] = {0};
+
     for (;;)
     {
-        for (int i = 0; i < 4; i++)
+        for (int i = 0; i < 5; i++)
         {
             float d = Get_Distance(i);
+            float d_smooth = LowPass_Filter((uint8_t)i, d);
 
-//            d = Jump_Filter(i, d);            // ① 去异常
-            d = LowPass_Filter(i, d);         // ② 低通平滑
-//            d = Kalman_Filter(&kalman[i], d); // ② 平滑   	
-            dist[i] = d;
+            /* 默认输出走平滑通道，供贴墙/稳定判定等通用控制使用 */
+            dist[i] = d_smooth;
+
+            /* Update_Ridge 使用灵敏通道，仅对 0/1 提高响应，其他维持平滑值 */
+            if ((i == 0) || (i == 1))
+            {
+                ridge_dist[i] = LowPass_Filter_With_State((uint8_t)i, d,
+                                                          HCSR04_LPF_ALPHA_RIDGE,
+                                                          ridge_state,
+                                                          ridge_initialized);
+            }
+            else
+            {
+                ridge_dist[i] = d_smooth;
+            }
             osDelay(5);
         }
     }
